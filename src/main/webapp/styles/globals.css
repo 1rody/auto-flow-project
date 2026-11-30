@@ -1,0 +1,7 @@
+@import url(./simpleTags.css);
+@import url(./themes.css);
+
+
+body {
+    background-color: var(--background);
+}
