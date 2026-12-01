@@ -20,31 +20,44 @@
   --white: #FFFFFF;
 }
 
-[data-theme="dark"] {
-  --bg-primary: #0A0909;
-  --bg-surface: #111111;
-  --bg-muted: #D9D9D9;
-  --bg-muted-50: rgba(217, 217, 217, 0.5);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0A0909;
+    --bg-surface: #111111;
+    --bg-muted: #D9D9D9;
+    --bg-muted-50: rgba(217, 217, 217, 0.5);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #F2F2F2;
-  --text-tertiary: #BCBCBC;
-  --text-inverse: #0A0909;
+    --text-primary: #FFFFFF;
+    --text-secondary: #F2F2F2;
+    --text-tertiary: #BCBCBC;
+    --text-inverse: #0A0909;
 
-  --border-subtle: rgba(242, 242, 242, 0.15);
-  --border-default: #F2F2F2;
+    --border-subtle: rgba(242, 242, 242, 0.15);
+    --border-default: #F2F2F2;
 
-  --color-success: #34C759;
-  --color-error: #B3261E;
-  --color-error-soft: #F3AFB0;
+    --color-success: #34C759;
+    --color-error: #B3261E;
+    --color-error-soft: #F3AFB0;
 
-  --black: #000000;
-  --white: #FFFFFF;
+    --black: #000000;
+    --white: #FFFFFF;
 
-  --gray-100: #F2F2F2;
-  --gray-200: #BCBCBC;
-  --gray-300: #AAAAAA;
-  --gray-400: #898989;
-  --gray-500: #555252;
-  --gray-900: #171717;
+    --gray-100: #F2F2F2;
+    --gray-200: #BCBCBC;
+    --gray-300: #AAAAAA;
+    --gray-400: #898989;
+    --gray-500: #555252;
+    --gray-900: #171717;
+  }
+}
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.font-krona-one {
+  font-family: "Krona One", sans-serif;
+}
+.invert-dark {
+  filter: invert(100);
 }

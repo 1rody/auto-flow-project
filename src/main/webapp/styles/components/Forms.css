@@ -9,8 +9,6 @@
   box-shadow: none;
   margin: 0;
   padding: 0;
-  font: inherit;
-  color: inherit;
   border-radius: 0;
 }
 
@@ -55,10 +53,13 @@
 .form button {
   cursor: pointer;
 }
+
 .login-form {
   text-align: left;
   width: 24%;
   button {
+    font-weight: 900;
+    width: 55%;
     background-color: var(--black);
     color: var(--text-inverse);
     border: 1px solid var(--border-subtle);
@@ -71,6 +72,7 @@
     border-radius: 1.2rem;
     padding: 1rem;
     margin-bottom: 1rem;
+    font-weight: 500;
     width: 350px;
   }
 
@@ -103,4 +105,12 @@
       color: var(--text-primary);
     }
   }
+}
+@media (prefers-color-scheme: dark) {
+    .login-form {
+        button {
+            background-color: var(--white);
+            color: var(--text-inverse);
+        }
+    }
 }
