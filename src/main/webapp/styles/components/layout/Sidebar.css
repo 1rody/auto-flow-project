@@ -1,5 +1,9 @@
 .sidebar {
-    .sidebar-logo {
-        width: 40%;
+    width: 300px;
+    padding: 1rem;
+    .sidebar-logo {       
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+        width: 70%;
     }
 }
