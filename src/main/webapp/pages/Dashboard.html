@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"   content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="../styles/Globals.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,24 +10,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
     <title>AutoFlow</title>
 </head>
-    <body class="flex">
-        <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
-            <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo  mt-4 invert-dark ">
-            <nav class="flex flex-col items-center justify-between  h-screen w-full">
-                <ol>
-                    <a href="#" class="flex items-center justify-start w-full ">DASHBOARD</a>
-                    <a href="#" class="flex items-center justify-start w-full ">PEDIDOS</a>
-                    <a href="#" class="flex items-center justify-start w-full ">CLIENTES</a>
-                    <a href="#" class="flex items-center justify-start w-full ">PEÇAS</a>
-                    <a href="#" class="flex items-center justify-start w-full ">FUNCIONÁRIOS</a>
+<body class="flex">
+    <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
+        <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
+        
+        <nav class="flex flex-col items-center justify-between h-screen w-full">
+            <ol class="flex flex-col items-center justify-start w-full">
+                <a href="#" class="flex items-center justify-start gap-2 selected">
+                    <img src="../assets/icons/dashboard.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>DASHBOARD</span>
+                </a>
+                <a href="#" class="flex items-center justify-start gap-2 selected">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEDIDOS</span>
+                </a>
+                <a href="#" class="flex items-center justify-start gap-2 selected">
+                    <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>CLIENTES</span>
+                </a>
+                <a href="#" class="flex items-center justify-start gap-2 selected">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEÇAS</span>
+                </a>
+                <a href="#" class="flex items-center justify-start gap-2 selected">
+                    <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>FUNCIONÁRIOS</span>
+                </a>
+            </ol>
 
-                </ol>
-                <ol>
-                    <a href="#" class="flex items-center justify-start w-full px-4 py-2 hover:bg-primary-dark">Configurações</a>
-                </ol>
-            </nav>
-
-        </aside>
-    </body>
+            <ol>
+                <a href="#" class="sidebar-link">
+                    <span>Configurações</span>
+                </a>
+            </ol>
+        </nav>
+    </aside>
+</body>
 </html>
-
