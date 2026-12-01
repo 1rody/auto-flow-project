@@ -1,6 +1,7 @@
 @import url(./SimpleTags.css);
 @import url(./Themes.css);
-@import url(./components/Forms.css);
+@import url(./components/layout/Forms.css);
+@import url(./components/layout/Sidebar.css);
 
 body {
     background-color: var(--bg-primary);

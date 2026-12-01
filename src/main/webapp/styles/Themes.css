@@ -49,6 +49,9 @@
     --gray-500: #555252;
     --gray-900: #171717;
   }
+  .invert-dark {
+  filter: invert(100);
+}
 }
 
 .font-inter {
@@ -57,7 +60,4 @@
 
 .font-krona-one {
   font-family: "Krona One", sans-serif;
-}
-.invert-dark {
-  filter: invert(100);
 }
