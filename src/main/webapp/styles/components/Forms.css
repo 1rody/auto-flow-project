@@ -1,0 +1,83 @@
+.form,
+.form * {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+.form input,
+.form textarea,
+.form select,
+.form button {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+  width: 100%;
+}
+
+.form input::-webkit-outer-spin-button,
+.form input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.form input[type="search"]::-webkit-search-decoration,
+.form input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.form select {
+  background-image: none;
+}
+
+.form button {
+  cursor: pointer;
+}
+.login-form {
+    text-align: left;
+    input {
+        border: 1px solid var(--border-subtle);
+        border-radius: 1.2rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+    fieldset {
+        label {
+            width: 240px;
+            background-color: var(--background);
+            z-index: 1;
+            position: fixed;
+            padding: 0rem 0rem 0rem 1rem;
+            transition: margin-bottom 0.2s ease-in-out;
+            margin-top: -1rem ;
+        }
+        &:hover {
+                label {
+                    margin-top: -4rem ;
+                }
+        }
+    }
+}

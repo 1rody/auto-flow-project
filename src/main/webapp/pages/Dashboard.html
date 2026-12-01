@@ -1,0 +1,12 @@
+    autoflow/
+    ├── pom.xml
+    └── src/main/
+    ├── java/br/ucsal/
+    │   ├── Main.java
+    │   ├── model/       ← classes de dados (Cliente, Veiculo, OrdemServico…)
+    │   ├── dao/         ← acesso ao Postgres (JDBC, SQL)
+    │   ├── service/     ← regras de negócio
+    │   ├── controller/  ← servlets / entrada das requisições
+    │   └── util/        ← ConnectionFactory, helpers
+    ├── resources/       ← config do banco (db.properties, schema.sql)
+    └── webapp/          ← front (HTML/CSS/JS), não coloque Java aqui

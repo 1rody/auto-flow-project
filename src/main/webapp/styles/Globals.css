@@ -1,6 +1,6 @@
-@import url(./simpleTags.css);
-@import url(./themes.css);
-
+@import url(./SimpleTags.css);
+@import url(./Themes.css);
+@import url(./components/Forms.css);
 
 body {
     background-color: var(--background);
