@@ -56,28 +56,41 @@
   cursor: pointer;
 }
 .login-form {
-    text-align: left;
-    input {
-        border: 1px solid var(--border-subtle);
-        border-radius: 1.2rem;
-        padding: 1rem;
-        margin-bottom: 1rem;
-        width: 100%;
+  text-align: left;
+
+  input {
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.2rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+
+  fieldset {
+    position: relative;
+    border: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+
+    label {
+      width: 240px;
+      background-color: var(--bg-primary);
+      z-index: 1;
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      padding: 0 0.25rem;
+      transition: all 0.2s ease-in-out;
+      pointer-events: none;
+      color: var(--text-tertiary);
     }
-    fieldset {
-        label {
-            width: 240px;
-            background-color: var(--background);
-            z-index: 1;
-            position: fixed;
-            padding: 0rem 0rem 0rem 1rem;
-            transition: margin-bottom 0.2s ease-in-out;
-            margin-top: -1rem ;
-        }
-        &:hover {
-                label {
-                    margin-top: -4rem ;
-                }
-        }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label,
+    &:hover label {
+      top: -0.6rem;
+      font-size: 0.75rem;
+      color: var(--text-primary);
     }
+  }
 }
