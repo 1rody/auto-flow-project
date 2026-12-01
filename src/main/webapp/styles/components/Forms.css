@@ -66,6 +66,13 @@
     border-radius: 1.2rem;
     padding: 1rem;
     margin-top: 1rem;
+    transition: all 0.2s ease-in-out;
+    &:hover {
+        transform: scale(1.05);
+    }
+    &:active {
+        transform: scale(0.95);
+    }
   }
   input {
     border: 1px solid var(--border-subtle);
