@@ -6,6 +6,7 @@
         margin-bottom: 4rem;
         width: 70%;
     }
+
     a {
         border: 1px solid var(--border-subtle);
         border-radius: 1.2rem;
@@ -17,4 +18,24 @@
         color: var(--text-primary);
         text-decoration: none;
     }
+button {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  
+  font: inherit;
+  color: inherit;
+  line-height: normal;
+  
+  cursor: pointer;
+  outline: none;
+  
+  /* Remove o estilo de botão no iOS */
+  -webkit-tap-highlight-color: transparent;
+}
 }
