@@ -3,5 +3,5 @@
 @import url(./components/Forms.css);
 
 body {
-    background-color: var(--background);
+    background-color: var(--bg-primary);
 }
