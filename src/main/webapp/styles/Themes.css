@@ -18,6 +18,44 @@
 
   --black: #000000;
   --white: #FFFFFF;
+
+  --space-0-2: 0.2rem;
+  --space-0-6: 0.6rem;
+  --space-0-8: 0.8rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-field: 1.2rem;
+
+  --fs-2xs: 0.65rem;
+  --fs-xs: 0.75rem;
+  --fs-menu: 0.8rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  --scale-hover: 1.05;
+  --scale-active: 0.95;
+  --transition-base: all 0.2s ease-in-out;
+  --radius-full: 9999px;
 }
 
 @media (prefers-color-scheme: dark) {

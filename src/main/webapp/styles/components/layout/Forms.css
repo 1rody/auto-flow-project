@@ -58,47 +58,47 @@
   text-align: left;
   width: 24%;
   button {
-    font-weight: 900;
+    font-weight: var(--fw-black);
     width: 55%;
     background-color: var(--black);
     color: var(--text-inverse);
     border: 1px solid var(--border-subtle);
-    border-radius: 1.2rem;
-    padding: 1rem;
-    margin-top: 1rem;
-    transition: all 0.2s ease-in-out;
+    border-radius: var(--radius-field);
+    padding: var(--space-4);
+    margin-top: var(--space-4);
+    transition: var(--transition-base);
     &:hover {
-        transform: scale(1.05);
+        transform: scale(var(--scale-hover));
     }
     &:active {
-        transform: scale(0.95);
+        transform: scale(var(--scale-active));
     }
   }
   input {
     border: 1px solid var(--border-subtle);
-    border-radius: 1.2rem;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    font-weight: 500;
+    border-radius: var(--radius-field);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-weight: var(--fw-medium);
     width: 350px;
   }
 
   fieldset {
-    font-weight:    900;
+    font-weight: var(--fw-black);
     position: relative;
     border: none;
     padding: 0;
-    margin: 0 0 1rem 0;
+    margin: 0 0 var(--space-4) 0;
 
     label {
       width: 200px;
-      padding: .2rem;
+      padding: var(--space-0-2);
       background-color: var(--bg-primary);
       z-index: 1;
       position: absolute;
-      left: 1rem;
-      top: 1rem;
-      transition: all 0.2s ease-in-out;
+      left: var(--space-4);
+      top: var(--space-4);
+      transition: var(--transition-base);
       pointer-events: none;
       color: var(--text-tertiary);
     }
@@ -106,9 +106,9 @@
     input:focus + label,
     input:not(:placeholder-shown) + label,
     &:hover label {
-      top: -0.6rem;
+      top: calc(var(--space-0-6) * -1);
         width: 40px;
-      font-size: 0.75rem;
+      font-size: var(--fs-xs);
       color: var(--text-primary);
     }
   }
