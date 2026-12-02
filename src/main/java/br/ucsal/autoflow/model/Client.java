@@ -1,25 +1,27 @@
 package br.ucsal.autoflow.model;
 
 public class Client {
-    private Long idClient;
+    private int idClient;
     private String name;
     private String telephone;
     private String email;
+    private String cpf;
 
     public Client() {}
 
-    public Client(Long idClient, String name, String telephone, String email) {
+    public Client(int idClient, String name, String telephone, String email, String cpf) {
         this.idClient = idClient;
         this.name = name;
         this.telephone = telephone;
         this.email = email;
+        this.cpf = cpf;
     }
 
-    public Long getIdClient() {
+    public int getIdClient() {
         return idClient;
     }
 
-    public void setIdClient(Long idClient) {
+    public void setIdClient(int idClient) {
         this.idClient = idClient;
     }
 
@@ -45,5 +47,13 @@ public class Client {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
     }
 }
