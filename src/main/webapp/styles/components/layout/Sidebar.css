@@ -1,5 +1,6 @@
 .sidebar {
     width: 300px;
+    flex: none;
     padding: var(--space-4);
     border-right: 1px solid var(--border-subtle);
     .sidebar-logo {       
