@@ -55,15 +55,50 @@ public class ClientDAO {
     }
 
     public Client[] findAll() throws SQLException {
-        // TODO: Find all clients
-        return null;
+        String sql = "SELECT * FROM client ORDER BY name";
+        List<Client> clients = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet result = statement.executeQuery()) {
+
+            while (result.next()) {
+                clients.add(mapResult(result));
+            }
+        }
+
+        return clients.toArray(new Client[0]);
     }
 
     public void update(Client client) throws SQLException{
-        // TODO: Update client information
+        String sql = """
+                UPDATE client
+                SET name = ?, telephone = ?, email = ?, cpf = ?
+                WHERE id_client = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, client.getName());
+            statement.setString(2, client.getTelephone());
+            statement.setString(3, client.getEmail());
+            statement.setString(4, client.getCpf());
+            statement.setInt(5, client.getIdClient());
+
+            statement.executeUpdate();
+        }
     }
 
-//    public void deactivate(int idClient) throws SQLException{
-//        // TODO: Deactivate client
-//    }
+    private Client mapResult(ResultSet result) throws SQLException {
+        Client client = new Client();
+
+        client.setIdClient(result.getInt("id_client"));
+        client.setName(result.getString("name"));
+        client.setTelephone(result.getString("telephone"));
+        client.setEmail(result.getString("email"));
+        client.setCpf(result.getString("cpf"));
+
+        return client;
+    }
 }
