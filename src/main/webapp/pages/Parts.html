@@ -55,12 +55,8 @@
     </aside>
 
     <main class="parts flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
-        <header class="flex justify-end">
-            <button type="button" id="part-add" class="btn-primary flex items-center gap-2 font-krona-one text-sm">
-                <img src="../assets/icons/plus.svg" alt="" class="icon-inverse">Adicionar peça
-            </button>
-        </header>
-
+        <div class="parts-layout grid gap-6 items-start">
+        <div class="flex flex-col gap-6">
         <section class="toolbar grid gap-4">
             <div class="search card flex items-center rounded-2xl px-4 gap-3">
                 <img src="../assets/icons/search.svg" alt="" class="invert-dark">
@@ -96,9 +92,10 @@
                 <div id="parts-pagination" class="pagination flex items-center gap-2"></div>
             </div>
         </section>
-        <dialog id="part-dialog" class="card rounded-2xl p-6 text-primary font-inter">
-            <form id="part-form" class="flex flex-col gap-4">
-                <h2 id="part-dialog-title" class="font-krona-one text-lg">Adicionar peça</h2>
+        </div>
+
+        <form id="part-form" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 id="part-form-title" class="font-krona-one text-lg">Adicionar peça</h2>
                 <fieldset class="field">
                     <input type="text" id="part-name" name="part-name" placeholder=" " required>
                     <label for="part-name">Nome da peça *</label>
@@ -123,7 +120,7 @@
                     <button type="button" id="part-cancel" class="btn-outline font-krona-one text-sm">CANCELAR</button>
                 </div>
             </form>
-        </dialog>
+        </div>
     </main>
     <script type="module" src="../scripts/pages/Parts.js"></script>
 </body>

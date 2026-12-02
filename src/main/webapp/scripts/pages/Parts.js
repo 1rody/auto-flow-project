@@ -12,9 +12,9 @@ const filtro = document.querySelector("#part-category");
 const tabela = document.querySelector("#parts-list");
 const resumo = document.querySelector("#parts-summary");
 const paginacao = document.querySelector("#parts-pagination");
-const dialogo = document.querySelector("#part-dialog");
 const formulario = document.querySelector("#part-form");
-const tituloDialogo = document.querySelector("#part-dialog-title");
+const titulo = document.querySelector("#part-form-title");
+const botaoSalvar = formulario.querySelector('button[type="submit"]');
 const campo = (nome) => formulario.elements.namedItem(nome);
 
 let pecas = [];
@@ -34,7 +34,7 @@ function desenhar() {
 
     tabela.replaceChildren(
         ...resultado.itens.map((peca) =>
-            criarLinhaPeca(peca, categorias.get(peca.categoria), { aoEditar: abrirFormulario, aoExcluir: excluir })
+            criarLinhaPeca(peca, categorias.get(peca.categoria), { aoEditar: iniciarEdicao, aoExcluir: excluir })
         ),
     );
     resumo.textContent = textoResumo(resultado, "peça", "peças");
@@ -51,24 +51,30 @@ async function recarregar() {
     desenhar();
 }
 
-function abrirFormulario(peca = null) {
-    emEdicao = peca;
+function sairDaEdicao() {
+    emEdicao = null;
     formulario.reset();
-    tituloDialogo.textContent = peca ? "Editar peça" : "Adicionar peça";
+    titulo.textContent = "Adicionar peça";
+    botaoSalvar.textContent = "SALVAR";
+}
 
-    if (peca) {
-        campo("part-name").value = peca.nome;
-        campo("part-form-category").value = peca.categoria;
-        campo("part-quantity").value = peca.quantidade;
-        campo("part-price").value = peca.preco;
-    }
+function iniciarEdicao(peca) {
+    emEdicao = peca;
+    titulo.textContent = "Editar peça";
+    botaoSalvar.textContent = "SALVAR ALTERAÇÕES";
 
-    dialogo.showModal();
+    campo("part-name").value = peca.nome;
+    campo("part-form-category").value = peca.categoria;
+    campo("part-quantity").value = peca.quantidade;
+    campo("part-price").value = peca.preco;
+
+    campo("part-name").focus();
 }
 
 async function excluir(peca) {
     if (!window.confirm(`Excluir a peça "${peca.nome}"?`)) return;
 
+    if (emEdicao?.id === peca.id) sairDaEdicao();
     await excluirPeca(peca.id);
     await recarregar();
 }
@@ -84,7 +90,7 @@ formulario.addEventListener("submit", async (evento) => {
         preco: Number(campo("part-price").value),
     });
 
-    dialogo.close();
+    sairDaEdicao();
     await recarregar();
 });
 
@@ -100,8 +106,7 @@ async function iniciar() {
 
     busca.addEventListener("input", () => irParaPagina(1));
     filtro.addEventListener("change", () => irParaPagina(1));
-    document.querySelector("#part-add").addEventListener("click", () => abrirFormulario());
-    document.querySelector("#part-cancel").addEventListener("click", () => dialogo.close());
+    document.querySelector("#part-cancel").addEventListener("click", sairDaEdicao);
 
     await recarregar();
 }

@@ -12,6 +12,10 @@
         color: var(--text-tertiary);
     }
 
+    .parts-layout {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
     .toolbar {
         grid-template-columns: 1fr 16rem;
     }
