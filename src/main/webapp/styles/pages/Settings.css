@@ -1,0 +1,118 @@
+.settings {
+    .settings-layout {
+        grid-template-columns: 15rem 1fr;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
+    .settings-wide {
+        grid-column: 1 / -1;
+    }
+
+    .settings-single {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        img {
+            width: var(--space-6);
+        }
+    }
+
+    .muted {
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-semibold);
+        color: var(--text-tertiary);
+    }
+
+    .btn-primary,
+    .btn-outline {
+        flex: none;
+        padding: var(--space-3) var(--space-5);
+    }
+
+    .settings-link {
+        border-radius: var(--radius-field);
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    .settings-link.selected {
+        background-color: var(--black);
+        color: var(--text-inverse);
+        img {
+            filter: invert(1);
+        }
+    }
+
+    .settings-grid input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-field);
+        padding: var(--space-3) var(--space-4);
+        background-color: var(--bg-primary);
+        font: inherit;
+        font-weight: var(--fw-medium);
+        color: var(--text-primary);
+        outline: none;
+    }
+
+    .field-eye {
+        position: absolute;
+        right: var(--space-4);
+        top: 50%;
+        transform: translateY(-50%);
+        img {
+            width: var(--space-5);
+        }
+    }
+
+    .check {
+        cursor: pointer;
+        font-weight: var(--fw-medium);
+        input {
+            width: var(--space-5);
+            height: var(--space-5);
+            accent-color: var(--black);
+            cursor: pointer;
+        }
+    }
+
+    .info-box,
+    .note {
+        background-color: var(--bg-muted-50);
+    }
+
+    .info-box {
+        flex: 1;
+    }
+
+    .note img {
+        width: var(--space-4);
+    }
+
+    .about-logo {
+        width: 10rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .settings {
+        .settings-link.selected {
+            background-color: var(--white);
+        }
+        .settings-link.selected {
+            img {
+                filter: none;
+            }
+        }
+        .check input {
+            accent-color: var(--white);
+        }
+    }
+}

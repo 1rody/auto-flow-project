@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../styles/Globals.css">
+    <link rel="stylesheet" href="../styles/pages/Settings.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
+    <title>AutoFlow</title>
+</head>
+<body class="flex">
+    <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
+        <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
+
+        <nav class="flex flex-col items-center justify-between h-screen w-full">
+            <ol class="flex flex-col items-center justify-start w-full">
+                <a href="./Dashboard.html" class="flex items-center justify-start gap-2 ">
+                    <img src="../assets/icons/dashboard.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>DASHBOARD</span>
+                </a>
+                <a href="./Order.html" class="flex items-center justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEDIDOS</span>
+                </a>
+                <a href="./Clients.html" class="flex items-center justify-start  gap-2">
+                    <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>CLIENTES</span>
+                </a>
+                <a href="./Parts.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEÇAS</span>
+                </a>
+                <a href="./Workers.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>FUNCIONÁRIOS</span>
+                </a>
+            </ol>
+
+            <ol class="flex flex-col items-start justify-end w-full mb-4">
+                <span class="sidebar-config text-sm">Configurações</span>
+                <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
+                    <a href="./Configuracao.html" class="flex flex-col items-start">
+                        <p>username</p>
+                        <span class="text-sm">Ultimo login dd-mm</span>
+                    </a>
+                    <button type="button" class="flex items-center justify-center">
+                        <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
+                    </button>
+                </div>
+            </ol>
+        </nav>
+    </aside>
+
+    <main class="settings flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <div class="settings-layout grid gap-6 items-start">
+            <nav class="card settings-menu flex flex-col gap-2 p-4 rounded-2xl">
+                <a href="./Configuracao.html" class="p-4 settings-link selected flex items-center gap-4 font-krona-one text-sm">
+                    <img src="../assets/icons/vehicle.svg" alt="" class="invert-dark">Geral
+                </a>
+                <a href="./Configuracao/Notifications.html" class="p-4 settings-link flex items-center gap-4 font-krona-one text-sm">
+                    <img src="../assets/icons/bell.svg" alt="" class="invert-dark">Notificações
+                </a>
+                <a href="./Configuracao/Security.html" class="p-4 settings-link flex items-center gap-4 font-krona-one text-sm">
+                    <img src="../assets/icons/shield.svg" alt="" class="invert-dark">Segurança
+                </a>
+                <a href="./Configuracao/About.html" class="p-4 settings-link flex items-center gap-4 font-krona-one text-sm">
+                    <img src="../assets/icons/info.svg" alt="" class="invert-dark">Sobre o Sistema
+                </a>
+            </nav>
+
+            <div class="grid gap-6 settings-grid">
+                <section id="general" class="settings-wide card flex flex-col gap-4 p-6 rounded-2xl">
+                    <header class="flex items-start justify-between">
+                        <div class="flex items-center gap-4">
+                            <img src="../assets/icons/vehicle.svg" alt="" class="invert-dark">
+                            <div class="flex flex-col">
+                                <h2 class="font-krona-one text-lg">Dados da Oficina</h2>
+                                <span class="muted">Mantenha as informações da sua oficina atualizadas.</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-outline flex items-center gap-2 text-sm font-bold">
+                            <img src="../assets/icons/pencil.svg" alt="" class="invert-dark">Editar
+                        </button>
+                    </header>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1 text-sm font-semibold">Nome da Oficina
+                            <input type="text" value="Auto Flow Oficina" readonly>
+                        </label>
+                        <label class="flex flex-col gap-1 text-sm font-semibold">CNPJ
+                            <input type="text" value="12.345.678/0001-90" readonly>
+                        </label>
+                        <label class="flex flex-col gap-1 text-sm font-semibold">Endereço
+                            <input type="text" value="Av. Exemplo, 123 - Salvador, BA" readonly>
+                        </label>
+                        <label class="flex flex-col gap-1 text-sm font-semibold">Telefone
+                            <input type="text" value="(71) 98765-4321" readonly>
+                        </label>
+                    </div>
+                </section>
+
+                <section id="notifications" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                    <header class="flex items-center gap-4">
+                        <img src="../assets/icons/bell.svg" alt="" class="invert-dark">
+                        <div class="flex flex-col">
+                            <h2 class="font-krona-one text-lg">Notificações</h2>
+                            <span class="muted">Ligue ou desligue os avisos do sistema.</span>
+                        </div>
+                    </header>
+                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Notificações de novos pedidos</label>
+                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Avisos de estoque em baixa</label>
+                    <label class="check flex items-center gap-4"><input type="checkbox">Lembretes de manutenção de veículos</label>
+                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Alertas de vencimento de documentos</label>
+                </section>
+
+                <section id="password" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                    <header class="flex items-center gap-4">
+                        <img src="../assets/icons/lock.svg" alt="" class="invert-dark">
+                        <div class="flex flex-col">
+                            <h2 class="font-krona-one text-lg">Alterar senha</h2>
+                            <span class="muted">Gerencie o acesso e proteja suas informações.</span>
+                        </div>
+                    </header>
+                    <div class="flex items-end justify-between gap-4">
+                        <div class="flex flex-col gap-4 w-full">
+                            <fieldset class="field">
+                                <input type="password" id="new-password" name="new-password" placeholder=" ">
+                                <label for="new-password">Nova senha</label>
+                                <button type="button" class="field-eye flex" aria-label="Mostrar senha"><img src="../assets/icons/eye.svg" alt="" class="invert-dark"></button>
+                            </fieldset>
+                            <fieldset class="field">
+                                <input type="password" id="confirm-password" name="confirm-password" placeholder=" ">
+                                <label for="confirm-password">Confirmar senha</label>
+                                <button type="button" class="field-eye flex" aria-label="Mostrar senha"><img src="../assets/icons/eye.svg" alt="" class="invert-dark"></button>
+                            </fieldset>
+                        </div>
+                        <button type="button" class="btn-primary flex items-center gap-2 text-sm font-bold">
+                            <img src="../assets/icons/lock.svg" alt="" class="icon-inverse">Atualizar Senha
+                        </button>
+                    </div>
+                </section>
+
+                <section id="email" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                    <header class="flex items-center gap-4">
+                        <img src="../assets/icons/lock.svg" alt="" class="invert-dark">
+                        <div class="flex flex-col">
+                            <h2 class="font-krona-one text-lg">Alterar email</h2>
+                            <span class="muted">Atualize o email usado para entrar no sistema.</span>
+                        </div>
+                    </header>
+                    <div class="flex items-end justify-between gap-4">
+                        <div class="flex flex-col gap-4 w-full">
+                            <fieldset class="field">
+                                <input type="email" id="new-email" name="new-email" placeholder=" ">
+                                <label for="new-email">Novo email</label>
+                            </fieldset>
+                            <fieldset class="field">
+                                <input type="email" id="confirm-email" name="confirm-email" placeholder=" ">
+                                <label for="confirm-email">Confirmar email</label>
+                            </fieldset>
+                        </div>
+                        <button type="button" class="btn-primary flex items-center gap-2 text-sm font-bold">
+                            <img src="../assets/icons/lock.svg" alt="" class="icon-inverse">Atualizar Email
+                        </button>
+                    </div>
+                </section>
+
+                <section id="about" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                    <header class="flex items-center gap-4">
+                        <img src="../assets/icons/info.svg" alt="" class="invert-dark">
+                        <div class="flex flex-col">
+                            <h2 class="font-krona-one text-lg">Sobre o Sistema</h2>
+                            <span class="muted">Lorem ipsum dolor sit amet.</span>
+                        </div>
+                    </header>
+                    <div class="info-box flex flex-col items-center gap-2 p-6 rounded-xl text-center text-sm">
+                        <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="about-logo invert-dark">
+                        <strong>Versão 1.0.0</strong>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

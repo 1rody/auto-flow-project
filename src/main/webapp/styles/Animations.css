@@ -1,0 +1,23 @@
+.btn-primary,
+.btn-outline,
+.icon-btn,
+.pagination button,
+.photo,
+.settings-link,
+.hover-scale,
+.sidebar a,
+.sidebar .sidebar-link button,
+.login-form button {
+    transition: var(--transition-base);
+    &:hover {
+        transform: scale(var(--scale-hover));
+    }
+    &:active {
+        transform: scale(var(--scale-active));
+    }
+}
+
+.login-form fieldset label,
+.field label {
+    transition: var(--transition-base);
+}

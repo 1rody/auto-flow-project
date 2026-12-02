@@ -25,13 +25,6 @@
     .hover-scale {
         color: var(--text-primary);
         text-decoration: none;
-        transition: var(--transition-base);
-        &:hover {
-            transform: scale(var(--scale-hover));
-        }
-        &:active {
-            transform: scale(var(--scale-active));
-        }
     }
 
     .table-wrapper {

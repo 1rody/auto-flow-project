@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="../styles/Globals.css">
+    <link rel="stylesheet" href="../styles/pages/Parts.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 <body class="flex">
     <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
         <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
-        
+
         <nav class="flex flex-col items-center justify-between h-screen w-full">
             <ol class="flex flex-col items-center justify-start w-full">
                 <a href="./Dashboard.html" class="flex items-center justify-start gap-2 ">
@@ -28,11 +29,11 @@
                     <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
                     <span>CLIENTES</span>
                 </a>
-                <a href="./Parts.html" class="flex items-center selected justify-start gap-2">
+                <a href="./Parts.html" class="flex items-center selected  justify-start gap-2">
                     <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
                     <span>PEÇAS</span>
                 </a>
-                <a href="./Workers.html" class="flex items-center justify-start gap-2">
+                <a href="./Workers.html" class="flex items-center  justify-start gap-2">
                     <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
                     <span>FUNCIONÁRIOS</span>
                 </a>
@@ -41,7 +42,7 @@
             <ol class="flex flex-col items-start justify-end w-full mb-4">
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
-                    <a href="#" class="flex flex-col items-start">
+                    <a href="./Configuracao.html" class="flex flex-col items-start">
                         <p>username</p>
                         <span class="text-sm">Ultimo login dd-mm</span>
                     </a>
@@ -52,5 +53,133 @@
             </ol>
         </nav>
     </aside>
+
+    <main class="parts flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <header class="flex justify-end">
+            <button type="button" class="btn-primary flex items-center gap-2 font-krona-one text-sm">
+                <img src="../assets/icons/plus.svg" alt="" class="icon-inverse">Adicionar peça
+            </button>
+        </header>
+
+        <section class="toolbar grid gap-4">
+            <div class="search card flex items-center rounded-2xl px-4 gap-3">
+                <img src="../assets/icons/search.svg" alt="" class="invert-dark">
+                <input type="search" id="part-search" name="part-search" placeholder="Buscar peça...">
+            </div>
+            <div class="select card flex items-center rounded-2xl px-4 gap-3">
+                <select id="part-category" name="part-category">
+                    <option value="">Todas as categorias</option>
+                    <option value="freios">Freios</option>
+                    <option value="oleos">Óleos</option>
+                    <option value="pneus">Pneus</option>
+                    <option value="baterias">Baterias</option>
+                    <option value="filtros">Filtros</option>
+                </select>
+                <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+            </div>
+        </section>
+
+        <section class="card flex flex-col gap-4 p-6 rounded-2xl">
+            <div class="table-wrapper rounded-2xl overflow-x-auto">
+                <table class="parts-table w-full text-sm">
+                    <thead>
+                        <tr>
+                            <th>Imagem</th>
+                            <th>Nome da peça</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Preço Unitário</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
+                            <td>Pastilha de Freio</td>
+                            <td>Freios</td>
+                            <td>12</td>
+                            <td>R$ 89,90</td>
+                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
+                            <td>Óleo 5W30</td>
+                            <td>Óleos</td>
+                            <td>8</td>
+                            <td>R$ 49,90</td>
+                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
+                            <td>Pneu 185/65 R15</td>
+                            <td>Pneus</td>
+                            <td>4</td>
+                            <td>R$ 299,90</td>
+                            <td><span class="badge badge-warning inline-block rounded-full p-1 px-3">Estoque baixo</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
+                            <td>Bateria 60Ah</td>
+                            <td>Baterias</td>
+                            <td>10</td>
+                            <td>R$ 399,90</td>
+                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
+                            <td>Filtro de Óleo</td>
+                            <td>Filtros</td>
+                            <td>15</td>
+                            <td>R$ 29,90</td>
+                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer flex items-center justify-between">
+                <span class="text-sm font-semibold">Mostrando 1–5 de 25 peças</span>
+                <div class="pagination flex items-center gap-2">
+                    <button type="button" aria-label="Página anterior"><img src="../assets/icons/chevron-left.svg" alt="" class="invert-dark"></button>
+                    <button type="button" class="page selected">1</button>
+                    <button type="button" class="page">2</button>
+                    <button type="button" class="page">3</button>
+                    <button type="button" class="page">4</button>
+                    <button type="button" class="page">5</button>
+                    <button type="button" aria-label="Próxima página"><img src="../assets/icons/chevron-right.svg" alt="" class="invert-dark"></button>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

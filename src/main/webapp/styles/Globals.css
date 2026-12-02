@@ -2,6 +2,12 @@
 @import url(./Themes.css);
 @import url(./components/layout/Forms.css);
 @import url(./components/layout/Sidebar.css);
+@import url(./components/Controls.css);
+@import url(./Animations.css);
+
+html {
+    font-size: 87.5%;
+}
 
 body {
     background-color: var(--bg-primary);

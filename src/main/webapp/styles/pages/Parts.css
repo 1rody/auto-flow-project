@@ -1,0 +1,51 @@
+.parts {
+    --color-warning: #E8590C;
+
+    .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .muted {
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-semibold);
+        color: var(--text-tertiary);
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr 16rem;
+    }
+
+    .table-wrapper {
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-muted-50);
+    }
+
+    .parts-table {
+        border-collapse: collapse;
+        text-align: left;
+        th,
+        td {
+            padding: var(--space-3) var(--space-4);
+        }
+        tbody tr {
+            border-top: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+        }
+    }
+
+    .part-image {
+        width: 3rem;
+        height: 3rem;
+        background-color: var(--bg-muted-50);
+        img {
+            width: var(--space-6);
+        }
+    }
+
+    .badge-warning {
+        background-color: color-mix(in srgb, var(--color-warning) 15%, transparent);
+        color: var(--color-warning);
+    }
+
+}

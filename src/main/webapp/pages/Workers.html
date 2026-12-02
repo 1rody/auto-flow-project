@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="../styles/Globals.css">
+    <link rel="stylesheet" href="../styles/pages/Workers.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 <body class="flex">
     <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
         <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
-        
+
         <nav class="flex flex-col items-center justify-between h-screen w-full">
             <ol class="flex flex-col items-center justify-start w-full">
                 <a href="./Dashboard.html" class="flex items-center justify-start gap-2 ">
@@ -32,7 +33,7 @@
                     <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
                     <span>PEÇAS</span>
                 </a>
-                <a href="./Workers.html" class="flex items-center selected justify-start gap-2">
+                <a href="./Workers.html" class="flex items-center selected  justify-start gap-2">
                     <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
                     <span>FUNCIONÁRIOS</span>
                 </a>
@@ -41,7 +42,7 @@
             <ol class="flex flex-col items-start justify-end w-full mb-4">
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
-                    <a href="#" class="flex flex-col items-start">
+                    <a href="./Configuracao.html" class="flex flex-col items-start">
                         <p>username</p>
                         <span class="text-sm">Ultimo login dd-mm</span>
                     </a>
@@ -52,5 +53,89 @@
             </ol>
         </nav>
     </aside>
+
+    <main class="workers flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <div class="workers-layout grid gap-6 items-start">
+            <form class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 class="font-krona-one text-lg">Adicionar Funcionário</h2>
+                <button type="button" class="photo flex flex-col items-center justify-center gap-2 rounded-full text-sm font-bold">
+                    <img src="../assets/icons/camera.svg" alt="" class="invert-dark">Adicionar foto
+                </button>
+                <fieldset class="field">
+                    <input type="text" id="worker-name" name="worker-name" placeholder=" " required>
+                    <label for="worker-name">Nome completo *</label>
+                </fieldset>
+                <fieldset class="field field-select">
+                    <select id="worker-role" name="worker-role" required>
+                        <option value="" disabled selected>Selecione o cargo</option>
+                        <option value="mechanic">Mecânico</option>
+                        <option value="attendant">Atendente</option>
+                        <option value="assistant">Assistente Administrativo</option>
+                    </select>
+                    <label for="worker-role">Cargo *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                </fieldset>
+                <fieldset class="field">
+                    <input type="text" id="worker-cpf" name="worker-cpf" placeholder=" " required>
+                    <label for="worker-cpf">CPF *</label>
+                </fieldset>
+                <fieldset class="field">
+                    <input type="tel" id="worker-phone" name="worker-phone" placeholder=" ">
+                    <label for="worker-phone">Telefone</label>
+                </fieldset>
+                <button type="submit" class="btn-primary flex items-center justify-center gap-2 font-krona-one text-sm">
+                    <img src="../assets/icons/user-plus.svg" alt="" class="icon-inverse">Cadastrar Funcionário
+                </button>
+            </form>
+
+            <section class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 class="font-krona-one text-lg">Funcionários Cadastrados</h2>
+                <div class="search card flex items-center rounded-2xl px-4 gap-3">
+                    <img src="../assets/icons/search.svg" alt="" class="invert-dark">
+                    <input type="search" id="worker-search" name="worker-search" placeholder="Buscar funcionário...">
+                </div>
+                <div class="worker-list flex flex-col">
+                <article class="worker flex items-center gap-4 py-4">
+                    <span class="avatar flex items-center justify-center rounded-full"><img src="../assets/icons/user.svg" alt="" class="invert-dark"></span>
+                    <div class="flex flex-col w-full">
+                        <strong class="font-krona-one text-base" data-field="name">João Souza</strong>
+                        <span class="muted" data-field="role">Mecânico</span>
+                    </div>
+                    <span class="badge badge-success inline-block rounded-full p-1 px-3">Ativo</span>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                </article>
+                <article class="worker flex items-center gap-4 py-4">
+                    <span class="avatar flex items-center justify-center rounded-full"><img src="../assets/icons/user.svg" alt="" class="invert-dark"></span>
+                    <div class="flex flex-col w-full">
+                        <strong class="font-krona-one text-base" data-field="name">Maria Oliveira</strong>
+                        <span class="muted" data-field="role">Atendente</span>
+                    </div>
+                    <span class="badge badge-success inline-block rounded-full p-1 px-3">Ativo</span>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                </article>
+                <article class="worker flex items-center gap-4 py-4">
+                    <span class="avatar flex items-center justify-center rounded-full"><img src="../assets/icons/user.svg" alt="" class="invert-dark"></span>
+                    <div class="flex flex-col w-full">
+                        <strong class="font-krona-one text-base" data-field="name">Carlos Mendes</strong>
+                        <span class="muted" data-field="role">Assistente Administrativo</span>
+                    </div>
+                    <span class="badge badge-success inline-block rounded-full p-1 px-3">Ativo</span>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
+                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
+                </article>
+                </div>
+                <div class="table-footer flex items-center justify-between">
+                <span class="text-sm font-semibold">Mostrando 1–3 de 3 funcionários</span>
+                <div class="pagination flex items-center gap-2">
+                    <button type="button" aria-label="Página anterior"><img src="../assets/icons/chevron-left.svg" alt="" class="invert-dark"></button>
+                    <button type="button" class="page selected">1</button>
+                    <button type="button" aria-label="Próxima página"><img src="../assets/icons/chevron-right.svg" alt="" class="invert-dark"></button>
+                </div>
+            </div>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

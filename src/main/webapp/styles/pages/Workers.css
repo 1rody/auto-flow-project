@@ -1,0 +1,58 @@
+.workers {
+    .workers-layout {
+        grid-template-columns: 1fr 1.6fr;
+    }
+
+    .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .muted {
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-semibold);
+        color: var(--text-tertiary);
+    }
+
+    .photo {
+        align-self: center;
+        width: 9rem;
+        height: 9rem;
+        background-color: var(--bg-muted-50);
+        border: 1px dashed var(--border-subtle);
+        img {
+            width: var(--space-8);
+        }
+    }
+
+    .field-select {
+        label {
+            top: calc(var(--space-0-6) * -1);
+            font-size: var(--fs-xs);
+            color: var(--text-primary);
+        }
+        > img {
+            position: absolute;
+            right: var(--space-4);
+            top: 50%;
+            width: var(--space-4);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    }
+
+    .worker {
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .avatar {
+        flex: none;
+        width: 3.5rem;
+        height: 3.5rem;
+        background-color: var(--bg-muted-50);
+        img {
+            width: var(--space-6);
+        }
+    }
+
+}

@@ -1,5 +1,5 @@
 .sidebar {
-    width: 300px;
+    width: 18.75rem;
     flex: none;
     padding: var(--space-4);
     border-right: 1px solid var(--border-subtle);
@@ -19,13 +19,6 @@
         font-size: var(--fs-menu);
         color: var(--text-primary);
         text-decoration: none;
-        transition: var(--transition-base);
-        &:hover {
-            transform: scale(var(--scale-hover));
-        }
-        &:active {
-            transform: scale(var(--scale-active));
-        }
     }
 
     .sidebar-icon {
@@ -68,13 +61,6 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-field);
             padding: var(--space-0-8);
-            transition: var(--transition-base);
-            &:hover {
-                transform: scale(var(--scale-hover));
-            }
-            &:active {
-                transform: scale(var(--scale-active));
-            }
         }
     }
 
