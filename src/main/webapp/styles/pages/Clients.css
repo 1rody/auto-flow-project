@@ -1,0 +1,53 @@
+.clients {
+    .clients-layout {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
+    .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .muted {
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
+        color: var(--text-tertiary);
+    }
+
+    .page-icon {
+        width: 3rem;
+    }
+
+    .card-title-icon {
+        width: var(--space-6);
+    }
+
+    .search {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .table-wrapper {
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-muted-50);
+    }
+
+    .clients-table {
+        border-collapse: collapse;
+        text-align: left;
+        th,
+        td {
+            padding: var(--space-3) var(--space-4);
+        }
+        th {
+            font-weight: var(--fw-bold);
+        }
+        td {
+            font-weight: var(--fw-medium);
+        }
+        tbody tr {
+            border-top: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+        }
+    }
+}
