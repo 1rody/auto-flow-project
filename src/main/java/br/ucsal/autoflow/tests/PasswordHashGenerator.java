@@ -1,4 +1,4 @@
-package br.ucsal.autoflow;
+package br.ucsal.autoflow.tests;
 
 import br.ucsal.autoflow.service.AuthService;
 import java.util.Scanner;
