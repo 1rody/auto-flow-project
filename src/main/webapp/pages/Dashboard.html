@@ -52,5 +52,218 @@
             </ol>
         </nav>
     </aside>
+
+    <main class="dashboard flex flex-col gap-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <header class="flex flex-col">
+            <h1 class="font-krona-one">DASHBOARD</h1>
+            <p class="dashboard-subtitle">Acompanhe o movimento da sua oficina.</p>
+        </header>
+
+        <section class="grid grid-cols-4 gap-6">
+            <article class="stat-card flex items-center gap-4 p-4">
+                <img src="../assets/icons/car.svg" alt="" class="stat-icon invert-dark">
+                <div class="flex flex-col">
+                    <span class="stat-label">Pedidos Totais</span>
+                    <strong class="stat-value font-krona-one">28</strong>
+                    <span class="stat-trend">↑ +12%</span>
+                </div>
+            </article>
+            <article class="stat-card flex items-center gap-4 p-4">
+                <img src="../assets/icons/check.svg" alt="" class="stat-icon invert-dark">
+                <div class="flex flex-col">
+                    <span class="stat-label">Serviços concluídos</span>
+                    <strong class="stat-value font-krona-one">24</strong>
+                    <span class="stat-trend">↑ +8%</span>
+                </div>
+            </article>
+            <article class="stat-card flex items-center gap-4 p-4">
+                <img src="../assets/icons/dollar.svg" alt="" class="stat-icon invert-dark">
+                <div class="flex flex-col">
+                    <span class="stat-label">Lucro Total</span>
+                    <strong class="stat-value font-krona-one">R$12.480,00</strong>
+                    <span class="stat-trend">↑ +18%</span>
+                </div>
+            </article>
+            <article class="stat-card flex items-center gap-4 p-4">
+                <img src="../assets/icons/Package.svg" alt="" class="stat-icon invert-dark">
+                <div class="flex flex-col">
+                    <span class="stat-label">Peças em Estoque</span>
+                    <strong class="stat-value font-krona-one">142</strong>
+                    <span class="stat-label">Itens</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-row">
+            <article class="panel flex flex-col gap-4 p-6">
+                <header class="flex items-center justify-between">
+                    <h2 class="panel-title flex items-center gap-3 font-krona-one">
+                        <img src="../assets/icons/clipboard.svg" alt="" class="panel-icon invert-dark">
+                        Últimos Pedidos
+                    </h2>
+                    <a href="./Order.html" class="panel-link flex items-center gap-2 font-krona-one">
+                        Ver todos
+                        <img src="../assets/icons/arrow-right.svg" alt="" class="link-icon invert-dark">
+                    </a>
+                </header>
+                <div class="table-wrapper overflow-x-auto">
+                    <table class="orders-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Nº Pedido</th>
+                                <th>Cliente</th>
+                                <th>Veículo</th>
+                                <th>Serviço</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1028</td>
+                                <td>João Souza</td>
+                                <td>Toyota Corolla<small>PLACA: ABC-1234-2020</small></td>
+                                <td>Revisão + Troca de Óleo</td>
+                                <td>Concluído</td>
+                                <td>24/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1027</td>
+                                <td>Maria Oliveira</td>
+                                <td>VW GOL<small>PLACA: DEF-5678-2018</small></td>
+                                <td>Troca de Pastilhas</td>
+                                <td>Aprovado</td>
+                                <td>23/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1026</td>
+                                <td>Yasmin Mikkelsen</td>
+                                <td>Toyota SW4<small>PLACA: GHI-9012-2021</small></td>
+                                <td>Troca de Bomba d'Água</td>
+                                <td>Em Andamento</td>
+                                <td>23/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1025</td>
+                                <td>Aline Ferreira</td>
+                                <td>Scania 124<small>PLACA: JKL-3456-2019</small></td>
+                                <td>Revisão Geral</td>
+                                <td>Recusado</td>
+                                <td>22/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1024</td>
+                                <td>Lucas Santos</td>
+                                <td>Fiat Strada<small>PLACA: MNO-7890-2015</small></td>
+                                <td>Troca da Correia</td>
+                                <td>Concluído</td>
+                                <td>22/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1023</td>
+                                <td>Ana Paulo Lima</td>
+                                <td>Fiat Palio<small>PLACA: PQR-1234-2016</small></td>
+                                <td>Troca do Amortecedor</td>
+                                <td>Concluído</td>
+                                <td>21/11/2026</td>
+                            </tr>
+                            <tr>
+                                <td>#1022</td>
+                                <td>Carlos Mendes</td>
+                                <td>Peugeot 208<small>PLACA: STU-567-2013</small></td>
+                                <td>Reparo Completo</td>
+                                <td>Concluído</td>
+                                <td>19/11/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel flex flex-col gap-4 p-6">
+                <h2 class="panel-title flex items-center gap-3 font-krona-one">
+                    <img src="../assets/icons/bolt.svg" alt="" class="panel-icon invert-dark">
+                    Ações Rápidas
+                </h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="./Order.html" class="quick-action flex flex-col items-center justify-center gap-2 p-4 text-center font-krona-one">
+                        <img src="../assets/icons/car.svg" alt="" class="quick-icon invert-dark">
+                        Novo Pedido
+                    </a>
+                    <a href="./Order.html" class="quick-action flex flex-col items-center justify-center gap-2 p-4 text-center font-krona-one">
+                        <img src="../assets/icons/search.svg" alt="" class="quick-icon invert-dark">
+                        Consultar Pedido
+                    </a>
+                    <a href="./Parts.html" class="quick-action flex flex-col items-center justify-center gap-2 p-4 text-center font-krona-one">
+                        <img src="../assets/icons/Package.svg" alt="" class="quick-icon invert-dark">
+                        Consultar Estoque
+                    </a>
+                    <a href="./Workers.html" class="quick-action flex flex-col items-center justify-center gap-2 p-4 text-center font-krona-one">
+                        <img src="../assets/icons/user-plus.svg" alt="" class="quick-icon invert-dark">
+                        Cadastrar Funcionário
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-row">
+            <article class="panel flex flex-col gap-4 p-6">
+                <h2 class="panel-title flex items-center gap-3 font-krona-one">
+                    <img src="../assets/icons/chart.svg" alt="" class="panel-icon invert-dark">
+                    Resumo Financeiro
+                </h2>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <span class="finance-label font-semibold">Faturamento</span>
+                        <strong class="finance-value font-krona-one">R$48.750,00</strong>
+                        <span class="stat-trend">↑ +18%</span>
+                        <div id="chart-revenue" class="chart-container"></div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="finance-label font-semibold">Lucro Líquido</span>
+                        <strong class="finance-value font-krona-one">R$23.640,00</strong>
+                        <span class="stat-trend">↑ +20%</span>
+                        <div id="chart-profit" class="chart-container"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel flex flex-col gap-4 p-6">
+                <header class="flex items-center justify-between">
+                    <h2 class="panel-title flex items-center gap-3 font-krona-one">
+                        <img src="../assets/icons/Package.svg" alt="" class="panel-icon invert-dark">
+                        Estoque em Baixa
+                    </h2>
+                    <a href="./Parts.html" class="panel-link flex items-center gap-2 font-krona-one">
+                        Ver Estoque
+                        <img src="../assets/icons/arrow-right.svg" alt="" class="link-icon invert-dark">
+                    </a>
+                </header>
+                <ul class="flex flex-col gap-4">
+                    <li class="stock-item flex items-center justify-between">
+                        <span class="flex items-center gap-4 font-krona-one">
+                            <img src="../assets/icons/Package.svg" alt="" class="stock-icon invert-dark">
+                            Pastilha de Freio
+                        </span>
+                        <span class="stock-badge rounded-full">2 un.</span>
+                    </li>
+                    <li class="stock-item flex items-center justify-between">
+                        <span class="flex items-center gap-4 font-krona-one">
+                            <img src="../assets/icons/Package.svg" alt="" class="stock-icon invert-dark">
+                            Bateria
+                        </span>
+                        <span class="stock-badge rounded-full">1 un.</span>
+                    </li>
+                    <li class="stock-item flex items-center justify-between">
+                        <span class="flex items-center gap-4 font-krona-one">
+                            <img src="../assets/icons/Package.svg" alt="" class="stock-icon invert-dark">
+                            Vela
+                        </span>
+                        <span class="stock-badge rounded-full">3 un.</span>
+                    </li>
+                </ul>
+            </article>
+        </section>
+    </main>
 </body>
 </html>
