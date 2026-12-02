@@ -1,0 +1,28 @@
+import { buscarUsuario } from "../services/UserService.js";
+import { preencher } from "../utils/Dom.js";
+import { diaMes } from "../utils/Format.js";
+
+const urlLogout = new URL("../../logout", import.meta.url);
+const urlLogin = new URL("../../index.html", import.meta.url);
+
+async function sair() {
+    try {
+        await fetch(urlLogout, { method: "POST" });
+    } catch {}
+
+    window.location.href = urlLogin.href;
+}
+
+export async function preencherSidebar() {
+    const sidebar = document.querySelector("#sidebar");
+    if (!sidebar) return;
+
+    const usuario = await buscarUsuario();
+
+    preencher(sidebar, {
+        username: usuario.nome,
+        "last-login": `Último login ${diaMes(usuario.ultimoLogin)}`,
+    });
+
+    sidebar.querySelector('button[type="button"]')?.addEventListener("click", sair);
+}

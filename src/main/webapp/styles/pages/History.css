@@ -1,0 +1,29 @@
+.history {
+    .card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr 16rem;
+    }
+
+    .table-wrapper {
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-muted-50);
+    }
+
+    .orders-table {
+        border-collapse: collapse;
+        text-align: left;
+        th,
+        td {
+            padding: var(--space-2) var(--space-3);
+        }
+        small {
+            display: block;
+            font-size: var(--fs-2xs);
+            color: var(--text-tertiary);
+        }
+    }
+}

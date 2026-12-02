@@ -1,270 +1,131 @@
+import { preencherSidebar } from "../components/Sidebar.js";
+import { criarCartaoAprovacao, criarCartaoConclusao } from "../components/OrderCard.js";
+import { criarLinhaHistorico } from "../components/OrderRow.js";
+import { listarPedidos, salvarPedido } from "../services/OrderService.js";
+import { criar, preencher } from "../utils/Dom.js";
+import { hoje } from "../utils/Format.js";
 
-(() => {
-    const formulario = document.querySelector(".order-form");
-    if (!formulario) return;
+const formulario = document.querySelector(".order-form");
+const titulo = formulario.querySelector("h1");
+const botaoSalvar = formulario.querySelector('button[type="submit"]');
+const campo = (nome) => formulario.elements.namedItem(nome);
 
-    
-    const [filaAprovacao, filaConclusao] = document.querySelectorAll(".order-column");
-    const modeloAprovacao = filaAprovacao.querySelector(".order-card");
-    const modeloConclusao = filaConclusao.querySelector(".order-card");
-    const historico = document.querySelector(".order-history tbody");
-    const botaoSalvar = formulario.querySelector('button[type="submit"]');
+let pedidos = [];
+let emEdicao = null;
 
-    const campo = (nome) => formulario.elements.namedItem(nome);
-    const moeda = new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-    });
-    const formatoData = new Intl.DateTimeFormat("pt-BR");
-    const chave = "autoflow-pedidos";
-    const situacoes = {
-        pendente: "Aguardando aprovação",
-        aprovado: "Aprovado",
-        recusado: "Recusado",
-        finalizado: "Finalizado",
-    };
-
-    function carregarPedidos() {
-        try {
-            const salvos = JSON.parse(localStorage.getItem(chave));
-
-            return Array.isArray(salvos)
-                ? salvos.filter((pedido) =>
-                    Number.isInteger(pedido?.id) &&
-                    pedido.dados &&
-                    typeof pedido.dados === "object" &&
-                    Number.isFinite(pedido.valor) &&
-                    typeof pedido.data === "string" &&
-                    Object.hasOwn(situacoes, pedido.status)
-                )
-                : [];
-        } catch {
-            return [];
-        }
+function mostrar(container, lista, criarCartao, acoes) {
+    if (lista.length === 0) {
+        container.replaceChildren(criar("p", { class: "muted text-center", texto: "Nenhum pedido." }));
+        return;
     }
 
-    let pedidos = carregarPedidos();
-    let pedidoEmEdicao = null;
-    const rascunhosConclusao = new Map();
+    container.replaceChildren(...lista.map((pedido) => criarCartao(pedido, acoes)));
+}
 
-    const idsDoHistorico = [...historico.querySelectorAll("tr")].map((linha) =>
-        Number(linha.cells[0].textContent.trim().replace("#", "")) || 0
+function desenhar() {
+    mostrar(
+        document.querySelector("#orders-pending"),
+        pedidos.filter((pedido) => pedido.status === "pendente"),
+        criarCartaoAprovacao,
+        {
+            aoAprovar: (pedido) => mudarStatus(pedido, "aprovado"),
+            aoRecusar: (pedido) => mudarStatus(pedido, "recusado"),
+            aoEditar: iniciarEdicao,
+        },
+    );
+    mostrar(
+        document.querySelector("#orders-approved"),
+        pedidos.filter((pedido) => ["aprovado", "andamento"].includes(pedido.status)),
+        criarCartaoConclusao,
+        { aoConcluir: concluir },
     );
 
-    const mensagem = document.createElement("p");
-    mensagem.className = "muted text-sm";
-    mensagem.setAttribute("role", "status");
-    mensagem.hidden = true;
-    formulario.append(mensagem);
+    const historico = pedidos
+        .filter((pedido) => ["finalizado", "recusado"].includes(pedido.status))
+        .sort((a, b) => b.id - a.id)
+        .slice(0, 5);
 
-    const botaoCancelar = document.createElement("button");
-    botaoCancelar.type = "button";
-    botaoCancelar.className = "btn-outline font-krona-one text-sm";
-    botaoCancelar.textContent = "CANCELAR EDIÇÃO";
+    document.querySelector("#order-history").replaceChildren(...historico.map(criarLinhaHistorico));
+}
 
-    formulario.querySelector('[data-field="date"]').textContent =
-        formatoData.format(new Date());
+async function recarregar() {
+    pedidos = await listarPedidos();
+    desenhar();
+}
 
-    campo("order-status").readOnly = true;
-    campo("order-status").value = situacoes.pendente;
+async function mudarStatus(pedido, status, extras = {}) {
+    await salvarPedido({ ...pedido, status, ...extras });
+    await recarregar();
+}
 
-    for (const nome of ["client-name", "vehicle-model", "order-value"]) {
-        campo(nome).required = true;
-    }
-    campo("order-value").min = "0";
+function concluir(pedido, descricao) {
+    return mudarStatus(pedido, "finalizado", { conclusao: descricao });
+}
 
-    // Usa os cartões de exemplo do HTML como modelos.
-    modeloAprovacao.remove();
-    modeloConclusao.remove();
+function sairDaEdicao() {
+    emEdicao = null;
+    formulario.reset();
+    titulo.textContent = "Novo orçamento";
+    botaoSalvar.textContent = "REGISTRAR PEDIDO";
+}
 
-    function informar(texto) {
-        mensagem.hidden = false;
-        mensagem.textContent = texto;
-    }
+function iniciarEdicao(pedido) {
+    emEdicao = pedido;
+    titulo.textContent = `Editar orçamento #${pedido.id}`;
+    botaoSalvar.textContent = "SALVAR ALTERAÇÕES";
 
-    function salvar(proximosPedidos) {
-        try {
-            localStorage.setItem(chave, JSON.stringify(proximosPedidos));
-        } catch {
-            informar("O navegador não conseguiu salvar o pedido.");
-            return false;
-        }
+    campo("client-name").value = pedido.cliente;
+    campo("client-email").value = pedido.email ?? "";
+    campo("client-phone").value = pedido.telefone ?? "";
+    campo("vehicle-model").value = pedido.modelo ?? pedido.veiculo;
+    campo("vehicle-brand").value = pedido.marca ?? "";
+    campo("vehicle-plate").value = pedido.placa ?? "";
+    campo("vehicle-year").value = pedido.ano ?? "";
+    campo("order-deadline").value = pedido.prazo ?? "";
+    campo("order-value").value = pedido.valor;
+    campo("order-parts").value = pedido.pecas ?? "";
+    campo("order-description").value = pedido.servico ?? "";
 
-        pedidos = proximosPedidos;
-        renderizar();
-        return true;
-    }
+    formulario.scrollIntoView({ behavior: "smooth" });
+    campo("client-name").focus();
+}
 
-    function limparFormulario() {
-        pedidoEmEdicao = null;
-        formulario.reset();
-        campo("order-status").value = situacoes.pendente;
-        botaoSalvar.textContent = "REGISTRAR PEDIDO";
-        botaoCancelar.remove();
-    }
+formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
-    botaoCancelar.addEventListener("click", () => {
-        limparFormulario();
-        informar("Edição cancelada.");
-    });
+    const modelo = campo("vehicle-model").value.trim();
+    const marca = campo("vehicle-brand").value.trim();
+    const valor = Number(campo("order-value").value);
 
-    function editar(pedido) {
-        pedidoEmEdicao = pedido.id;
-        formulario.reset();
+    const dados = {
+        cliente: campo("client-name").value.trim(),
+        email: campo("client-email").value.trim(),
+        telefone: campo("client-phone").value.trim(),
+        modelo,
+        marca,
+        veiculo: [marca, modelo].filter(Boolean).join(" "),
+        placa: campo("vehicle-plate").value.trim(),
+        ano: campo("vehicle-year").value,
+        prazo: campo("order-deadline").value.trim(),
+        pecas: campo("order-parts").value.trim(),
+        servico: campo("order-description").value.trim() || "Orçamento",
+        valor: Number.isFinite(valor) ? valor : 0,
+    };
 
-        for (const [nome, valor] of Object.entries(pedido.dados)) {
-            const controle = campo(nome);
-            if (controle) controle.value = valor;
-        }
-
-        botaoSalvar.textContent = "SALVAR ALTERAÇÕES";
-        botaoSalvar.after(botaoCancelar);
-        informar(`Editando o pedido #${pedido.id}.`);
-        campo("client-name").focus();
-    }
-
-    formulario.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-
-        const dados = Object.fromEntries(new FormData(formulario));
-        for (const nome of Object.keys(dados)) {
-            dados[nome] = dados[nome].trim();
-        }
-
-        const valor = campo("order-value").valueAsNumber;
-
-        if (!dados["client-name"] || !dados["vehicle-model"] || !Number.isFinite(valor) || valor < 0) {
-            informar("Preencha o nome do cliente, o modelo do veículo e um valor válido.");
-            return;
-        }
-
-        const anterior = pedidos.find((pedido) => pedido.id === pedidoEmEdicao);
-        const id = anterior?.id ??
-            Math.max(0, ...idsDoHistorico, ...pedidos.map((pedido) => pedido.id)) + 1;
-
-        const pedido = {
-            id,
-            dados,
-            valor,
-            data: anterior?.data ?? formatoData.format(new Date()),
+    if (emEdicao) {
+        await salvarPedido({ ...emEdicao, ...dados });
+    } else {
+        await salvarPedido({
+            ...dados,
             status: "pendente",
-        };
-
-        const proximos = anterior
-            ? pedidos.map((item) => item.id === id ? pedido : item)
-            : [pedido, ...pedidos];
-
-        if (salvar(proximos)) {
-            limparFormulario();
-            informar(`Pedido #${id} ${anterior ? "atualizado" : "registrado"}.`);
-        }
-    });
-
-    function mudarSituacao(pedido, status, descricaoConclusao = "") {
-        const proximos = pedidos.map((item) =>
-            item.id === pedido.id ? { ...item, status, descricaoConclusao } : item
-        );
-
-        if (salvar(proximos)) {
-            rascunhosConclusao.delete(pedido.id);
-            if (pedidoEmEdicao === pedido.id) limparFormulario();
-            informar(`Pedido #${pedido.id}. ${situacoes[status]}.`);
-        }
-    }
-
-    function nomeVeiculo(pedido) {
-        return [pedido.dados["vehicle-brand"], pedido.dados["vehicle-model"]]
-            .filter(Boolean)
-            .join(" ");
-    }
-
-    function montarCartao(pedido) {
-        const pendente = pedido.status === "pendente";
-        const cartao = (pendente ? modeloAprovacao : modeloConclusao).cloneNode(true);
-
-        cartao.querySelector('[data-field="id"]').textContent = `#${pedido.id}`;
-        cartao.querySelector('[data-field="client"]').textContent = pedido.dados["client-name"];
-        cartao.querySelector('[data-field="vehicle"]').textContent = nomeVeiculo(pedido);
-        cartao.querySelector('[data-field="value"]').textContent = moeda.format(pedido.valor);
-
-        if (pendente) {
-            const [aprovar, recusar, editarPedido] = cartao.querySelectorAll("button");
-
-            aprovar.addEventListener("click", () => mudarSituacao(pedido, "aprovado"));
-            recusar.addEventListener("click", () => mudarSituacao(pedido, "recusado"));
-            editarPedido.addEventListener("click", () => editar(pedido));
-
-            filaAprovacao.append(cartao);
-            return;
-        }
-
-        const descricao = cartao.querySelector("input");
-        descricao.id = `finish-description-${pedido.id}`;
-        cartao.querySelector("label").htmlFor = descricao.id;
-        descricao.value = rascunhosConclusao.get(pedido.id) ?? "";
-
-        descricao.addEventListener("input", () => {
-            rascunhosConclusao.set(pedido.id, descricao.value);
+            data: new Date().toLocaleDateString("sv-SE"),
         });
-
-        cartao.querySelector("button").addEventListener("click", () => {
-            mudarSituacao(pedido, "finalizado", descricao.value.trim());
-        });
-
-        filaConclusao.append(cartao);
     }
 
-    function criarLinha(pedido) {
-        const linha = document.createElement("tr");
-        linha.dataset.pedidoCriado = "";
+    sairDaEdicao();
+    await recarregar();
+});
 
-        const valores = [
-            `#${pedido.id}`,
-            pedido.dados["client-name"],
-            nomeVeiculo(pedido),
-            moeda.format(pedido.valor),
-            situacoes[pedido.status],
-            pedido.data,
-        ];
-
-        for (const valor of valores) {
-            const celula = document.createElement("td");
-            celula.textContent = valor;
-            linha.append(celula);
-        }
-
-        if (pedido.descricaoConclusao) {
-            const descricao = document.createElement("small");
-            descricao.textContent = pedido.descricaoConclusao;
-            linha.cells[4].append(descricao);
-        }
-
-        return linha;
-    }
-
-    function renderizar() {
-        for (const cartao of document.querySelectorAll(".order-column .order-card")) {
-            cartao.remove();
-        }
-
-        for (const linha of historico.querySelectorAll("[data-pedido-criado]")) {
-            linha.remove();
-        }
-
-        const linhas = document.createDocumentFragment();
-
-        for (const pedido of pedidos) {
-            if (pedido.status === "pendente" || pedido.status === "aprovado") {
-                montarCartao(pedido);
-            }
-
-            if (pedido.status !== "pendente") {
-                linhas.append(criarLinha(pedido));
-            }
-        }
-
-        historico.prepend(linhas);
-    }
-
-    renderizar();
-})();
+preencherSidebar();
+preencher(document, { date: hoje() });
+recarregar();

@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="../Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -80,13 +80,11 @@
                             <span class="muted">Ligue ou desligue os avisos do sistema.</span>
                         </div>
                     </header>
-                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Notificações de novos pedidos</label>
-                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Avisos de estoque em baixa</label>
-                    <label class="check flex items-center gap-4"><input type="checkbox">Lembretes de manutenção de veículos</label>
-                    <label class="check flex items-center gap-4"><input type="checkbox" checked>Alertas de vencimento de documentos</label>
+                    <div id="notification-list" class="flex flex-col gap-4"></div>
                 </section>
             </div>
         </div>
     </main>
+    <script type="module" src="../../scripts/pages/Configuracao.js"></script>
 </body>
 </html>

@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="./Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -60,31 +60,31 @@
                 <img src="../assets/icons/car.svg" alt="" class="invert-dark">
                 <div class="flex flex-col">
                     <span class="muted">Pedidos Totais</span>
-                    <strong class="text-2xl font-bold font-krona-one">28</strong>
-                    <span class="trend">↑ +12%</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="orders-total"></strong>
+                    <span class="trend" data-field="orders-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
                 <img src="../assets/icons/check.svg" alt="" class="invert-dark">
                 <div class="flex flex-col">
                     <span class="muted">Serviços concluídos</span>
-                    <strong class="text-2xl font-bold font-krona-one">24</strong>
-                    <span class="trend">↑ +8%</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="done-total"></strong>
+                    <span class="trend" data-field="done-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
                 <img src="../assets/icons/dollar.svg" alt="" class="invert-dark">
                 <div class="flex flex-col">
                     <span class="muted">Lucro Total</span>
-                    <strong class="text-2xl font-bold font-krona-one">R$12.480,00</strong>
-                    <span class="trend">↑ +18%</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="profit-total"></strong>
+                    <span class="trend" data-field="profit-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
                 <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
                 <div class="flex flex-col">
                     <span class="muted">Peças em Estoque</span>
-                    <strong class="text-2xl font-bold font-krona-one">142</strong>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="parts-total"></strong>
                     <span class="muted">Itens</span>
                 </div>
             </article>
@@ -114,64 +114,7 @@
                                 <th>Data</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>#1028</td>
-                                <td>João Souza</td>
-                                <td>Toyota Corolla<small>PLACA: ABC-1234-2020</small></td>
-                                <td>Revisão + Troca de Óleo</td>
-                                <td>Concluído</td>
-                                <td>24/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1027</td>
-                                <td>Maria Oliveira</td>
-                                <td>VW GOL<small>PLACA: DEF-5678-2018</small></td>
-                                <td>Troca de Pastilhas</td>
-                                <td>Aprovado</td>
-                                <td>23/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1026</td>
-                                <td>Yasmin Mikkelsen</td>
-                                <td>Toyota SW4<small>PLACA: GHI-9012-2021</small></td>
-                                <td>Troca de Bomba d'Água</td>
-                                <td>Em Andamento</td>
-                                <td>23/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1025</td>
-                                <td>Aline Ferreira</td>
-                                <td>Scania 124<small>PLACA: JKL-3456-2019</small></td>
-                                <td>Revisão Geral</td>
-                                <td>Recusado</td>
-                                <td>22/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1024</td>
-                                <td>Lucas Santos</td>
-                                <td>Fiat Strada<small>PLACA: MNO-7890-2015</small></td>
-                                <td>Troca da Correia</td>
-                                <td>Concluído</td>
-                                <td>22/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1023</td>
-                                <td>Ana Paulo Lima</td>
-                                <td>Fiat Palio<small>PLACA: PQR-1234-2016</small></td>
-                                <td>Troca do Amortecedor</td>
-                                <td>Concluído</td>
-                                <td>21/11/2026</td>
-                            </tr>
-                            <tr>
-                                <td>#1022</td>
-                                <td>Carlos Mendes</td>
-                                <td>Peugeot 208<small>PLACA: STU-567-2013</small></td>
-                                <td>Reparo Completo</td>
-                                <td>Concluído</td>
-                                <td>19/11/2026</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="recent-orders"></tbody>
                     </table>
                 </div>
             </article>
@@ -211,14 +154,14 @@
                 <div class="grid grid-cols-2 gap-6">
                     <div class="flex flex-col gap-2">
                         <span class="text-sm font-semibold">Faturamento</span>
-                        <strong class="text-2xl font-bold font-krona-one">R$48.750,00</strong>
-                        <span class="trend">↑ +18%</span>
+                        <strong class="text-2xl font-bold font-krona-one" data-field="revenue-total"></strong>
+                        <span class="trend" data-field="revenue-trend"></span>
                         <div id="chart-revenue" class="chart-container"></div>
                     </div>
                     <div class="flex flex-col gap-2">
                         <span class="text-sm font-semibold">Lucro Líquido</span>
-                        <strong class="text-2xl font-bold font-krona-one">R$23.640,00</strong>
-                        <span class="trend">↑ +20%</span>
+                        <strong class="text-2xl font-bold font-krona-one" data-field="net-total"></strong>
+                        <span class="trend" data-field="net-trend"></span>
                         <div id="chart-profit" class="chart-container"></div>
                     </div>
                 </div>
@@ -235,31 +178,10 @@
                         <img src="../assets/icons/arrow-right.svg" alt="" class="invert-dark">
                     </a>
                 </header>
-                <ul class="flex flex-col gap-4">
-                    <li class="flex items-center justify-between text-sm font-bold">
-                        <span class="flex items-center gap-4 font-krona-one">
-                            <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
-                            Pastilha de Freio
-                        </span>
-                        <span class="badge rounded-full">2 un.</span>
-                    </li>
-                    <li class="flex items-center justify-between text-sm font-bold">
-                        <span class="flex items-center gap-4 font-krona-one">
-                            <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
-                            Bateria
-                        </span>
-                        <span class="badge rounded-full">1 un.</span>
-                    </li>
-                    <li class="flex items-center justify-between text-sm font-bold">
-                        <span class="flex items-center gap-4 font-krona-one">
-                            <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
-                            Vela
-                        </span>
-                        <span class="badge rounded-full">3 un.</span>
-                    </li>
-                </ul>
+                <ul id="low-stock" class="flex flex-col gap-4"></ul>
             </article>
         </section>
     </main>
+    <script type="module" src="../scripts/pages/Dashboard.js"></script>
 </body>
 </html>

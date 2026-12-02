@@ -1,39 +1,95 @@
-(() => {
-    const campoBusca = document.querySelector("#buscar-cliente");
-    const listaClientes = document.querySelector("#lista-clientes");
-    const totalClientes = document.querySelector("#total-clientes");
-    const avisoVazio = document.querySelector("#clientes-vazio");
+import { preencherSidebar } from "../components/Sidebar.js";
+import { desenharPaginacao, paginar, textoResumo } from "../components/Pagination.js";
+import { criarLinhaCliente } from "../components/ClientRow.js";
+import { excluirCliente, listarClientes, salvarCliente } from "../services/ClientService.js";
+import { normalizar } from "../utils/Format.js";
 
-    if (!campoBusca || !listaClientes || !totalClientes || !avisoVazio) return;
+const porPagina = 5;
 
-    function normalizar(texto) {
-        return texto
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase()
-            .trim();
-    }
+const busca = document.querySelector("#client-search");
+const tabela = document.querySelector("#clients-list");
+const resumo = document.querySelector("#clients-summary");
+const paginacao = document.querySelector("#clients-pagination");
+const formulario = document.querySelector("#client-form");
+const titulo = document.querySelector("#client-form-title");
+const botaoSalvar = formulario.querySelector('button[type="submit"]');
+const campo = (nome) => formulario.elements.namedItem(nome);
 
-    function filtrarClientes() {
-        const termo = normalizar(campoBusca.value);
-        let totalVisivel = 0;
+let clientes = [];
+let paginaAtual = 1;
+let emEdicao = null;
 
-        for (const linha of listaClientes.rows) {
-            const [nome, veiculo] = linha.cells;
-            const texto = normalizar(`${nome.textContent} ${veiculo.textContent}`);
-            const encontrou = texto.includes(termo);
+function desenhar() {
+    const termo = normalizar(busca.value);
+    const filtrados = clientes.filter((cliente) =>
+        normalizar(cliente.nome).includes(termo)
+    );
 
-            linha.hidden = !encontrou;
+    const resultado = paginar(filtrados, paginaAtual, porPagina);
+    paginaAtual = resultado.pagina;
 
-            if (encontrou) totalVisivel += 1;
-        }
+    tabela.replaceChildren(...resultado.itens.map((cliente) =>
+        criarLinhaCliente(cliente, { aoEditar: iniciarEdicao, aoExcluir: excluir })
+    ));
+    resumo.textContent = textoResumo(resultado, "cliente", "clientes");
+    desenharPaginacao(paginacao, resultado, irParaPagina);
+}
 
-        totalClientes.textContent =
-            totalVisivel === 1 ? "1 cliente" : `${totalVisivel} clientes`;
+function irParaPagina(numero) {
+    paginaAtual = numero;
+    desenhar();
+}
 
-        avisoVazio.hidden = totalVisivel > 0;
-    }
+async function recarregar() {
+    clientes = await listarClientes();
+    desenhar();
+}
 
-    campoBusca.addEventListener("input", filtrarClientes);
-    filtrarClientes();
-})();
+function sairDaEdicao() {
+    emEdicao = null;
+    formulario.reset();
+    titulo.lastChild.textContent = "Cadastrar Cliente";
+    botaoSalvar.lastChild.textContent = "Cadastrar Cliente";
+}
+
+function iniciarEdicao(cliente) {
+    emEdicao = cliente;
+    titulo.lastChild.textContent = "Editar Cliente";
+    botaoSalvar.lastChild.textContent = "Salvar alterações";
+
+    campo("client-name").value = cliente.nome;
+    campo("client-cpf").value = cliente.cpf;
+    campo("client-phone").value = cliente.telefone;
+
+    campo("client-name").focus();
+}
+
+async function excluir(cliente) {
+    if (!window.confirm(`Excluir o cliente "${cliente.nome}"?`)) return;
+
+    if (emEdicao?.id === cliente.id) sairDaEdicao();
+    await excluirCliente(cliente.id);
+    await recarregar();
+}
+
+formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    await salvarCliente({
+        ...emEdicao,
+        nome: campo("client-name").value.trim(),
+        cpf: campo("client-cpf").value.trim(),
+        telefone: campo("client-phone").value.trim(),
+    });
+
+    sairDaEdicao();
+    await recarregar();
+});
+
+async function iniciar() {
+    busca.addEventListener("input", () => irParaPagina(1));
+    await recarregar();
+}
+
+preencherSidebar();
+iniciar();

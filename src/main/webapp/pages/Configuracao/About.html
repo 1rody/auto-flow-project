@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="../Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -77,18 +77,18 @@
                         <img src="../../assets/icons/info.svg" alt="" class="invert-dark">
                         <div class="flex flex-col">
                             <h2 class="font-krona-one text-lg">Sobre o Sistema</h2>
-                            <span class="muted">Lorem ipsum dolor sit amet.</span>
+                            <span class="muted" data-field="about-subtitle"></span>
                         </div>
                     </header>
                     <div class="info-box flex flex-col items-center gap-2 p-6 rounded-xl text-center text-sm">
                         <img src="../../assets/icons/brand.svg" alt="AutoFlow Logo" class="about-logo invert-dark">
-                        <strong>Versão 1.0.0</strong>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <strong data-field="about-version"></strong>
+                        <div id="about-text" class="flex flex-col gap-2"></div>
                     </div>
                 </section>
             </div>
         </div>
     </main>
+    <script type="module" src="../../scripts/pages/Configuracao.js"></script>
 </body>
 </html>

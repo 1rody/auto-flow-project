@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="./Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -58,12 +58,12 @@
         <form class="card order-form flex flex-col gap-4 p-6 rounded-2xl">
             <header class="flex items-center justify-between">
                 <h1 class="font-krona-one text-xl font-bold">Novo orçamento</h1>
-                <span class="font-krona-one text-sm" data-field="date">dd/mm/yyyy</span>
+                <span class="font-krona-one text-sm" data-field="date"></span>
             </header>
 
             <h2 class="section-title font-krona-one text-base">Cliente</h2>
             <fieldset class="field">
-                <input type="text" id="client-name" name="client-name" placeholder=" ">
+                <input type="text" id="client-name" name="client-name" placeholder=" " required>
                 <label for="client-name">Nome</label>
             </fieldset>
             <fieldset class="field">
@@ -78,7 +78,7 @@
             <h2 class="section-title font-krona-one text-base">Dados do veículo</h2>
             <div class="grid grid-cols-2 gap-4">
                 <fieldset class="field">
-                    <input type="text" id="vehicle-model" name="vehicle-model" placeholder=" ">
+                    <input type="text" id="vehicle-model" name="vehicle-model" placeholder=" " required>
                     <label for="vehicle-model">Modelo</label>
                 </fieldset>
                 <fieldset class="field">
@@ -126,50 +126,12 @@
 
         <section class="card order-column flex flex-col gap-4 p-6 rounded-2xl">
             <h2 class="font-krona-one text-lg text-center">Aguardando aprovação</h2>
-            <article class="order-card flex flex-col gap-4 p-4 rounded-2xl">
-                <div class="flex items-start justify-between">
-                    <div class="flex flex-col">
-                        <small class="muted" data-field="id">id:xxxxxxxxxxxx</small>
-                        <strong class="font-krona-one text-lg" data-field="client">Cliente name</strong>
-                        <small class="muted" data-field="vehicle">Veículo</small>
-                    </div>
-                    <div class="flex flex-col items-end">
-                        <small class="muted">VALOR ESTIMADO</small>
-                        <strong class="font-krona-one text-lg" data-field="value">R$ 480,00</strong>
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <button type="button" class="btn-primary font-krona-one text-sm">APROVAR</button>
-                    <button type="button" class="btn-primary font-krona-one text-sm">RECUSAR</button>
-                    <button type="button" class="btn-outline flex items-center gap-2 font-krona-one text-sm">
-                        <img src="../assets/icons/pencil.svg" alt="" class="invert-dark">EDITAR
-                    </button>
-                </div>
-            </article>
+            <div id="orders-pending" class="flex flex-col gap-4"></div>
         </section>
 
         <section class="card order-column flex flex-col gap-4 p-6 rounded-2xl">
             <h2 class="font-krona-one text-lg text-center">Aguardando conclusão</h2>
-            <article class="order-card flex flex-col gap-4 p-4 rounded-2xl">
-                <div class="flex items-start justify-between">
-                    <div class="flex flex-col">
-                        <small class="muted" data-field="id">id:xxxxxxxxxxxx</small>
-                        <strong class="font-krona-one text-lg" data-field="client">Cliente name</strong>
-                        <small class="muted" data-field="vehicle">Veículo</small>
-                    </div>
-                    <div class="flex flex-col items-end">
-                        <small class="muted">VALOR ESTIMADO</small>
-                        <strong class="font-krona-one text-lg" data-field="value">R$ 1.250,00</strong>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <fieldset class="field finish-field">
-                        <input type="text" id="finish-description" name="finish-description" placeholder=" ">
-                        <label for="finish-description">Descrição</label>
-                    </fieldset>
-                    <button type="button" class="btn-primary font-krona-one text-sm">CONCLUIR</button>
-                </div>
-            </article>
+            <div id="orders-approved" class="flex flex-col gap-4"></div>
         </section>
 
         <section class="order-history card flex flex-col gap-4 p-6 rounded-2xl">
@@ -186,36 +148,12 @@
                             <th>Data</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>#1028</td>
-                            <td>João Souza</td>
-                            <td>Toyota Corolla<small>PLACA: ABC-1234-2020</small></td>
-                            <td>R$ 480,00</td>
-                            <td>Finalizado</td>
-                            <td>24/11/2026</td>
-                        </tr>
-                        <tr>
-                            <td>#1027</td>
-                            <td>Maria Oliveira</td>
-                            <td>VW GOL<small>PLACA: DEF-5678-2018</small></td>
-                            <td>R$ 320,00</td>
-                            <td>Aprovado</td>
-                            <td>23/11/2026</td>
-                        </tr>
-                        <tr>
-                            <td>#1025</td>
-                            <td>Aline Ferreira</td>
-                            <td>Scania 124<small>PLACA: JKL-3456-2019</small></td>
-                            <td>R$ 1.250,00</td>
-                            <td>Recusado</td>
-                            <td>22/11/2026</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="order-history"></tbody>
                 </table>
             </div>
             <a href="./historico/historicofull.html" class="btn-primary font-krona-one text-sm">VER HISTÓRICO COMPLETO</a>
         </section>
     </main>
+    <script type="module" src="../scripts/pages/Order.js"></script>
 </body>
 </html>

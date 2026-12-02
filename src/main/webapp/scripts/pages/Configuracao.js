@@ -1,133 +1,135 @@
-(() => {
-    const oficina = document.querySelector("#general");
-    const notificacoes = document.querySelector("#notifications");
-    const senha = document.querySelector("#password");
-    const email = document.querySelector("#email");
+import { preencherSidebar } from "../components/Sidebar.js";
+import { buscarConfiguracao, salvarConfiguracao } from "../services/ConfigService.js";
+import { criar, preencher } from "../utils/Dom.js";
 
-    function ler(chave) {
-        try {
-            return JSON.parse(localStorage.getItem(chave));
-        } catch {
-            return null;
-        }
-    }
+let configuracao;
 
-    function salvar(chave, dados) {
-        try {
-            localStorage.setItem(chave, JSON.stringify(dados));
-            return true;
-        } catch {
-            return false;
-        }
-    }
+function criarNotificacao(item) {
+    const caixa = criar("input", { type: "checkbox", name: item.chave });
+    caixa.checked = item.ativo;
 
-    function mostrarMensagem(secao, texto) {
-        let mensagem = secao.querySelector(".mensagem-configuracao");
-
-        if (!mensagem) {
-            mensagem = document.createElement("p");
-            mensagem.className = "mensagem-configuracao muted text-sm";
-            mensagem.setAttribute("role", "status");
-            secao.append(mensagem);
-        }
-
-        mensagem.textContent = texto;
-    }
-
-    // Dados da oficina
-    const camposOficina = [...oficina.querySelectorAll("input")];
-    const botaoEditar = oficina.querySelector(".btn-outline");
-    const rotuloEditar = botaoEditar.lastChild;
-    const dadosOficina = ler("autoflow-oficina");
-
-    camposOficina.forEach((campo, indice) => {
-        if (typeof dadosOficina?.[indice] === "string") {
-            campo.value = dadosOficina[indice];
-        }
+    caixa.addEventListener("change", async () => {
+        item.ativo = caixa.checked;
+        await salvarConfiguracao(configuracao);
     });
 
-    botaoEditar.addEventListener("click", () => {
-        const vaiEditar = camposOficina[0].readOnly;
+    return criar("label", { class: "check flex items-center gap-4" }, caixa, item.texto);
+}
 
-        camposOficina.forEach((campo) => {
-            campo.readOnly = !vaiEditar;
-        });
-        rotuloEditar.textContent = vaiEditar ? "Salvar" : "Editar";
+function ligarOficina() {
+    const dados = document.querySelector("#workshop-data");
+    const botao = document.querySelector("#workshop-edit");
+    if (!dados || !botao) return;
 
-        if (vaiEditar) {
-            camposOficina[0].focus();
-            mostrarMensagem(oficina, "Edite os dados da oficina e clique em Salvar.");
+    const inputs = [...dados.querySelectorAll("input")];
+    const rotulo = botao.lastChild;
+    let editando = false;
+
+    for (const input of inputs) {
+        input.value = configuracao.oficina[input.name] ?? "";
+    }
+
+    botao.addEventListener("click", async () => {
+        editando = !editando;
+
+        for (const input of inputs) input.readOnly = !editando;
+
+        if (editando) {
+            rotulo.textContent = "Salvar";
+            inputs[0].focus();
             return;
         }
 
-        const valores = camposOficina.map((campo) => campo.value);
-        const gravou = salvar("autoflow-oficina", valores);
-        mostrarMensagem(oficina, gravou
-            ? "Dados da oficina salvos neste navegador."
-            : "O navegador não conseguiu salvar os dados.");
-    });
-
-    // Preferências de notificação
-    const opcoes = [...notificacoes.querySelectorAll('input[type="checkbox"]')];
-    const preferencias = ler("autoflow-notificacoes");
-
-    opcoes.forEach((opcao, indice) => {
-        if (typeof preferencias?.[indice] === "boolean") {
-            opcao.checked = preferencias[indice];
+        for (const input of inputs) {
+            configuracao.oficina[input.name] = input.value.trim();
         }
 
-        opcao.addEventListener("change", () => {
-            const gravou = salvar("autoflow-notificacoes", opcoes.map((item) => item.checked));
-            mostrarMensagem(notificacoes, gravou
-                ? "Preferências salvas neste navegador."
-                : "O navegador não conseguiu salvar as preferências.");
-        });
+        await salvarConfiguracao(configuracao);
+        rotulo.textContent = "Editar";
     });
+}
 
-    // Mostrar e ocultar senha
-    senha.querySelectorAll(".field-eye").forEach((botao) => {
-        const campo = botao.closest(".field").querySelector("input");
-        botao.setAttribute("aria-controls", campo.id);
+function ligarNotificacoes() {
+    const lista = document.querySelector("#notification-list");
+    if (!lista) return;
 
-        botao.addEventListener("click", () => {
-            const mostrar = campo.type === "password";
-            campo.type = mostrar ? "text" : "password";
-            botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-        });
-    });
+    lista.replaceChildren(...configuracao.notificacoes.map(criarNotificacao));
+}
 
-    // Conferência dos campos de senha e e-mail
-    function prepararConfirmacao(secao, campo, confirmacao, rotulo) {
-        secao.querySelector(".btn-primary").addEventListener("click", () => {
-            if (!campo.value || !confirmacao.value) {
-                mostrarMensagem(secao, "Preencha os dois campos.");
-                return;
-            }
-
-            if (campo.type === "email" && (!campo.validity.valid || !confirmacao.validity.valid)) {
-                mostrarMensagem(secao, "Digite um e-mail válido nos dois campos.");
-                return;
-            }
-
-            if (campo.value !== confirmacao.value) {
-                mostrarMensagem(secao, `Os campos de ${rotulo} precisam ser iguais.`);
-                return;
-            }
-
-            mostrarMensagem(secao, "Os campos coincidem. A alteração da conta exige conexão com o servidor.");
-        });
+function ligarSobre() {
+    const paragrafos = document.querySelector("#about-text");
+    if (paragrafos) {
+        paragrafos.replaceChildren(
+            ...configuracao.sobre.paragrafos.map((texto) => criar("p", { texto })),
+        );
     }
 
-    prepararConfirmacao(
-        senha,
-        document.querySelector("#new-password"),
-        document.querySelector("#confirm-password"),
-        "senha"
-    );
-    prepararConfirmacao(
-        email,
-        document.querySelector("#new-email"),
-        document.querySelector("#confirm-email"),
-        "e-mail"
-    );
-})();
+    preencher(document, {
+        "about-subtitle": configuracao.sobre.subtitulo,
+        "about-version": `Versão ${configuracao.sobre.versao}`,
+    });
+}
+
+function avisar(secao, texto) {
+    let aviso = secao.querySelector('[role="status"]');
+
+    if (!aviso) {
+        aviso = criar("p", { class: "text-sm", role: "status" });
+        secao.append(aviso);
+    }
+
+    aviso.textContent = texto;
+}
+
+function ligarOlhos() {
+    for (const botao of document.querySelectorAll(".field-eye")) {
+        botao.addEventListener("click", () => {
+            const campo = botao.parentElement.querySelector("input");
+            campo.type = campo.type === "password" ? "text" : "password";
+        });
+    }
+}
+
+function ligarSeguranca() {
+    const senha = document.querySelector('[data-action="update-password"]');
+    const email = document.querySelector('[data-action="update-email"]');
+
+    senha?.addEventListener("click", () => {
+        const secao = senha.closest("section");
+        const nova = secao.querySelector("#new-password");
+        const confirmar = secao.querySelector("#confirm-password");
+
+        if (nova.value.length < 8) return avisar(secao, "A senha precisa ter pelo menos 8 caracteres.");
+        if (nova.value !== confirmar.value) return avisar(secao, "As senhas não são iguais.");
+
+        nova.value = "";
+        confirmar.value = "";
+        avisar(secao, "Senha validada. O envio ao servidor depende do back-end.");
+    });
+
+    email?.addEventListener("click", () => {
+        const secao = email.closest("section");
+        const novo = secao.querySelector("#new-email");
+        const confirmar = secao.querySelector("#confirm-email");
+
+        if (!novo.value.includes("@")) return avisar(secao, "Informe um email válido.");
+        if (novo.value.trim() !== confirmar.value.trim()) return avisar(secao, "Os emails não são iguais.");
+
+        novo.value = "";
+        confirmar.value = "";
+        avisar(secao, "Email validado. O envio ao servidor depende do back-end.");
+    });
+}
+
+async function iniciar() {
+    configuracao = await buscarConfiguracao();
+
+    ligarOficina();
+    ligarNotificacoes();
+    ligarSobre();
+    ligarOlhos();
+    ligarSeguranca();
+}
+
+preencherSidebar();
+iniciar();

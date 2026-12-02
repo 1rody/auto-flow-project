@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="./Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -56,7 +56,7 @@
 
     <main class="parts flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
         <header class="flex justify-end">
-            <button type="button" class="btn-primary flex items-center gap-2 font-krona-one text-sm">
+            <button type="button" id="part-add" class="btn-primary flex items-center gap-2 font-krona-one text-sm">
                 <img src="../assets/icons/plus.svg" alt="" class="icon-inverse">Adicionar peça
             </button>
         </header>
@@ -69,11 +69,6 @@
             <div class="select card flex items-center rounded-2xl px-4 gap-3">
                 <select id="part-category" name="part-category">
                     <option value="">Todas as categorias</option>
-                    <option value="freios">Freios</option>
-                    <option value="oleos">Óleos</option>
-                    <option value="pneus">Pneus</option>
-                    <option value="baterias">Baterias</option>
-                    <option value="filtros">Filtros</option>
                 </select>
                 <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
             </div>
@@ -93,93 +88,43 @@
                             <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
-                            <td>Pastilha de Freio</td>
-                            <td>Freios</td>
-                            <td>12</td>
-                            <td>R$ 89,90</td>
-                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
-                            <td>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
-                            <td>Óleo 5W30</td>
-                            <td>Óleos</td>
-                            <td>8</td>
-                            <td>R$ 49,90</td>
-                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
-                            <td>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
-                            <td>Pneu 185/65 R15</td>
-                            <td>Pneus</td>
-                            <td>4</td>
-                            <td>R$ 299,90</td>
-                            <td><span class="badge badge-warning inline-block rounded-full p-1 px-3">Estoque baixo</span></td>
-                            <td>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
-                            <td>Bateria 60Ah</td>
-                            <td>Baterias</td>
-                            <td>10</td>
-                            <td>R$ 399,90</td>
-                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
-                            <td>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="part-image flex items-center justify-center rounded-lg"><img src="../assets/icons/Package.svg" alt="" class="invert-dark"></span></td>
-                            <td>Filtro de Óleo</td>
-                            <td>Filtros</td>
-                            <td>15</td>
-                            <td>R$ 29,90</td>
-                            <td><span class="badge badge-success inline-block rounded-full p-1 px-3">Em estoque</span></td>
-                            <td>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Editar"><img src="../assets/icons/pencil.svg" alt="" class="invert-dark"></button>
-                                    <button type="button" class="icon-btn flex items-center justify-center" aria-label="Excluir"><img src="../assets/icons/trash.svg" alt="" class="invert-dark"></button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <tbody id="parts-list"></tbody>
                 </table>
             </div>
             <div class="table-footer flex items-center justify-between">
-                <span class="text-sm font-semibold">Mostrando 1–5 de 25 peças</span>
-                <div class="pagination flex items-center gap-2">
-                    <button type="button" aria-label="Página anterior"><img src="../assets/icons/chevron-left.svg" alt="" class="invert-dark"></button>
-                    <button type="button" class="page selected">1</button>
-                    <button type="button" class="page">2</button>
-                    <button type="button" class="page">3</button>
-                    <button type="button" class="page">4</button>
-                    <button type="button" class="page">5</button>
-                    <button type="button" aria-label="Próxima página"><img src="../assets/icons/chevron-right.svg" alt="" class="invert-dark"></button>
-                </div>
+                <span id="parts-summary" class="text-sm font-semibold"></span>
+                <div id="parts-pagination" class="pagination flex items-center gap-2"></div>
             </div>
         </section>
+        <dialog id="part-dialog" class="card rounded-2xl p-6 text-primary font-inter">
+            <form id="part-form" class="flex flex-col gap-4">
+                <h2 id="part-dialog-title" class="font-krona-one text-lg">Adicionar peça</h2>
+                <fieldset class="field">
+                    <input type="text" id="part-name" name="part-name" placeholder=" " required>
+                    <label for="part-name">Nome da peça *</label>
+                </fieldset>
+                <fieldset class="field field-select">
+                    <select id="part-form-category" name="part-form-category" required>
+                        <option value="" disabled selected>Selecione a categoria</option>
+                    </select>
+                    <label for="part-form-category">Categoria *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                </fieldset>
+                <fieldset class="field">
+                    <input type="number" id="part-quantity" name="part-quantity" min="0" step="1" placeholder=" " required>
+                    <label for="part-quantity">Quantidade *</label>
+                </fieldset>
+                <fieldset class="field">
+                    <input type="number" id="part-price" name="part-price" min="0" step="0.01" placeholder=" " required>
+                    <label for="part-price">Preço unitário *</label>
+                </fieldset>
+                <div class="flex gap-2">
+                    <button type="submit" class="btn-primary font-krona-one text-sm">SALVAR</button>
+                    <button type="button" id="part-cancel" class="btn-outline font-krona-one text-sm">CANCELAR</button>
+                </div>
+            </form>
+        </dialog>
     </main>
+    <script type="module" src="../scripts/pages/Parts.js"></script>
 </body>
 </html>

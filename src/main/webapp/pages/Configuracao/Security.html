@@ -43,8 +43,8 @@
                 <span class="sidebar-config text-sm">Configurações</span>
                 <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
                     <a href="../Configuracao.html" class="flex flex-col items-start">
-                        <p>username</p>
-                        <span class="text-sm">Ultimo login dd-mm</span>
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
                     </a>
                     <button type="button" class="flex items-center justify-center">
                         <img src="../../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
@@ -93,7 +93,7 @@
                                 <button type="button" class="field-eye flex" aria-label="Mostrar senha"><img src="../../assets/icons/eye.svg" alt="" class="invert-dark"></button>
                             </fieldset>
                         </div>
-                        <button type="button" class="btn-primary flex items-center gap-2 text-sm font-bold">
+                        <button type="button" data-action="update-password" class="btn-primary flex items-center gap-2 text-sm font-bold">
                             <img src="../../assets/icons/lock.svg" alt="" class="icon-inverse">Atualizar Senha
                         </button>
                     </div>
@@ -118,7 +118,7 @@
                                 <label for="confirm-email">Confirmar email</label>
                             </fieldset>
                         </div>
-                        <button type="button" class="btn-primary flex items-center gap-2 text-sm font-bold">
+                        <button type="button" data-action="update-email" class="btn-primary flex items-center gap-2 text-sm font-bold">
                             <img src="../../assets/icons/lock.svg" alt="" class="icon-inverse">Atualizar Email
                         </button>
                     </div>
@@ -126,5 +126,6 @@
             </div>
         </div>
     </main>
+    <script type="module" src="../../scripts/pages/Configuracao.js"></script>
 </body>
 </html>

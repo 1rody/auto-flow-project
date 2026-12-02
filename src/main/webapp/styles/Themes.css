@@ -19,6 +19,7 @@
   --black: #000000;
   --white: #FFFFFF;
 
+  /*spacing*/
   --space-0-2: 0.2rem;
   --space-0-6: 0.6rem;
   --space-0-8: 0.8rem;
@@ -31,6 +32,7 @@
   --space-8: 2rem;
   --space-16: 4rem;
 
+  /*border radius*/
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
@@ -38,6 +40,7 @@
   --radius-2xl: 1rem;
   --radius-field: 1.2rem;
 
+  /*font size*/
   --fs-2xs: 0.65rem;
   --fs-xs: 0.75rem;
   --fs-menu: 0.8rem;
@@ -47,11 +50,13 @@
   --fs-xl: 1.25rem;
   --fs-2xl: 1.5rem;
 
+  /*font weight*/
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-black: 900;
 
+  /*transition and scale*/
   --scale-hover: 1.05;
   --scale-active: 0.95;
   --transition-base: all 0.2s ease-in-out;
