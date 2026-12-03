@@ -111,6 +111,39 @@
                 <label for="order-description">Descrição *</label>
             </fieldset>
 
+            <div id="order-items" hidden>
+                <h2 class="section-title font-krona-one text-base">Itens do pedido</h2>
+                <div class="flex items-center gap-2">
+                    <fieldset class="field field-select finish-field">
+                        <select id="item-part" name="item-part">
+                            <option value="" disabled selected>Selecione</option>
+                        </select>
+                        <label for="item-part">Peça</label>
+                        <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                    </fieldset>
+                    <fieldset class="field">
+                        <input type="number" id="item-part-qty" name="item-part-qty" min="1" step="1" value="1" placeholder=" ">
+                        <label for="item-part-qty">Qtd</label>
+                    </fieldset>
+                    <button type="button" id="item-part-add" class="btn-outline font-krona-one text-sm">ADICIONAR</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <fieldset class="field field-select finish-field">
+                        <select id="item-service" name="item-service">
+                            <option value="" disabled selected>Selecione</option>
+                        </select>
+                        <label for="item-service">Serviço</label>
+                        <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                    </fieldset>
+                    <fieldset class="field">
+                        <input type="number" id="item-service-qty" name="item-service-qty" min="1" step="1" value="1" placeholder=" ">
+                        <label for="item-service-qty">Qtd</label>
+                    </fieldset>
+                    <button type="button" id="item-service-add" class="btn-outline font-krona-one text-sm">ADICIONAR</button>
+                </div>
+                <ul id="order-items-list" class="flex flex-col gap-2 text-sm"></ul>
+            </div>
+
             <button type="submit" class="btn-primary font-krona-one text-sm">REGISTRAR PEDIDO</button>
             <button type="button" id="order-cancel" class="btn-outline font-krona-one text-sm">CANCELAR</button>
         </form>

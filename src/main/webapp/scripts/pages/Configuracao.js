@@ -1,16 +1,43 @@
 import { preencherSidebar } from "../components/Sidebar.js";
+import { alterarEmail, alterarSenha } from "../services/AccountService.js";
 import { buscarConfiguracao, salvarConfiguracao } from "../services/ConfigService.js";
 import { criar, preencher } from "../utils/Dom.js";
 
 let configuracao;
 
-function criarNotificacao(item) {
+function avisar(secao, texto) {
+    let aviso = secao.querySelector('[role="status"]');
+
+    if (!aviso) {
+        aviso = criar("p", { class: "text-sm", role: "status" });
+        secao.append(aviso);
+    }
+
+    aviso.textContent = texto;
+}
+
+async function salvar(secao) {
+    try {
+        await salvarConfiguracao(configuracao);
+        avisar(secao, "");
+        return true;
+    } catch (erro) {
+        avisar(secao, erro.message);
+        return false;
+    }
+}
+
+function criarNotificacao(item, secao) {
     const caixa = criar("input", { type: "checkbox", name: item.chave });
     caixa.checked = item.ativo;
 
     caixa.addEventListener("change", async () => {
         item.ativo = caixa.checked;
-        await salvarConfiguracao(configuracao);
+
+        if (!(await salvar(secao))) {
+            item.ativo = !item.ativo;
+            caixa.checked = item.ativo;
+        }
     });
 
     return criar("label", { class: "check flex items-center gap-4" }, caixa, item.texto);
@@ -21,6 +48,7 @@ function ligarOficina() {
     const botao = document.querySelector("#workshop-edit");
     if (!dados || !botao) return;
 
+    const secao = dados.closest("section");
     const inputs = [...dados.querySelectorAll("input")];
     const rotulo = botao.lastChild;
     let editando = false;
@@ -30,11 +58,9 @@ function ligarOficina() {
     }
 
     botao.addEventListener("click", async () => {
-        editando = !editando;
-
-        for (const input of inputs) input.readOnly = !editando;
-
-        if (editando) {
+        if (!editando) {
+            editando = true;
+            for (const input of inputs) input.readOnly = false;
             rotulo.textContent = "Salvar";
             inputs[0].focus();
             return;
@@ -44,7 +70,10 @@ function ligarOficina() {
             configuracao.oficina[input.name] = input.value.trim();
         }
 
-        await salvarConfiguracao(configuracao);
+        if (!(await salvar(secao))) return;
+
+        editando = false;
+        for (const input of inputs) input.readOnly = true;
         rotulo.textContent = "Editar";
     });
 }
@@ -53,7 +82,8 @@ function ligarNotificacoes() {
     const lista = document.querySelector("#notification-list");
     if (!lista) return;
 
-    lista.replaceChildren(...configuracao.notificacoes.map(criarNotificacao));
+    const secao = lista.closest("section");
+    lista.replaceChildren(...configuracao.notificacoes.map((item) => criarNotificacao(item, secao)));
 }
 
 function ligarSobre() {
@@ -70,17 +100,6 @@ function ligarSobre() {
     });
 }
 
-function avisar(secao, texto) {
-    let aviso = secao.querySelector('[role="status"]');
-
-    if (!aviso) {
-        aviso = criar("p", { class: "text-sm", role: "status" });
-        secao.append(aviso);
-    }
-
-    aviso.textContent = texto;
-}
-
 function ligarOlhos() {
     for (const botao of document.querySelectorAll(".field-eye")) {
         botao.addEventListener("click", () => {
@@ -94,41 +113,70 @@ function ligarSeguranca() {
     const senha = document.querySelector('[data-action="update-password"]');
     const email = document.querySelector('[data-action="update-email"]');
 
-    senha?.addEventListener("click", () => {
+    senha?.addEventListener("click", async () => {
         const secao = senha.closest("section");
+        const atual = secao.querySelector("#current-password");
         const nova = secao.querySelector("#new-password");
         const confirmar = secao.querySelector("#confirm-password");
 
-        if (nova.value.length < 8) return avisar(secao, "A senha precisa ter pelo menos 8 caracteres.");
+        if (!atual.value) return avisar(secao, "Informe a senha atual.");
+        if (nova.value.length < 8) return avisar(secao, "A nova senha precisa ter pelo menos 8 caracteres.");
         if (nova.value !== confirmar.value) return avisar(secao, "As senhas não são iguais.");
 
-        nova.value = "";
-        confirmar.value = "";
-        avisar(secao, "Senha validada. O envio ao servidor depende do back-end.");
+        try {
+            await alterarSenha(atual.value, nova.value);
+            atual.value = "";
+            nova.value = "";
+            confirmar.value = "";
+            avisar(secao, "Senha alterada com sucesso.");
+        } catch (erro) {
+            avisar(secao, erro.message);
+        }
     });
 
-    email?.addEventListener("click", () => {
+    email?.addEventListener("click", async () => {
         const secao = email.closest("section");
+        const atual = secao.querySelector("#email-password");
         const novo = secao.querySelector("#new-email");
         const confirmar = secao.querySelector("#confirm-email");
 
+        if (!atual.value) return avisar(secao, "Informe a senha atual.");
         if (!novo.value.includes("@")) return avisar(secao, "Informe um email válido.");
         if (novo.value.trim() !== confirmar.value.trim()) return avisar(secao, "Os emails não são iguais.");
 
-        novo.value = "";
-        confirmar.value = "";
-        avisar(secao, "Email validado. O envio ao servidor depende do back-end.");
+        try {
+            await alterarEmail(atual.value, novo.value.trim());
+
+            try {
+                const usuario = JSON.parse(sessionStorage.getItem("autoflow-usuario")) ?? {};
+                sessionStorage.setItem("autoflow-usuario", JSON.stringify({ ...usuario, nome: novo.value.trim() }));
+            } catch {}
+
+            preencher(document, { username: novo.value.trim() });
+            atual.value = "";
+            novo.value = "";
+            confirmar.value = "";
+            avisar(secao, "Email alterado com sucesso.");
+        } catch (erro) {
+            avisar(secao, erro.message);
+        }
     });
 }
 
 async function iniciar() {
-    configuracao = await buscarConfiguracao();
+    ligarOlhos();
+    ligarSeguranca();
+
+    try {
+        configuracao = await buscarConfiguracao();
+    } catch (erro) {
+        document.querySelector("main").prepend(criar("p", { role: "status", class: "text-sm", texto: erro.message }));
+        return;
+    }
 
     ligarOficina();
     ligarNotificacoes();
     ligarSobre();
-    ligarOlhos();
-    ligarSeguranca();
 }
 
 preencherSidebar();

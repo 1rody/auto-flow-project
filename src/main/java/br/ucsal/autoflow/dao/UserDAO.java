@@ -101,6 +101,29 @@ public class UserDAO {
     }
 
     public void update(User user) throws SQLException {
-        // TODO: Update user
+        String sql = """
+                UPDATE app_user
+                SET email = ?, password_hash = ?, user_role = ?, active = ?, id_mechanic = ?
+                WHERE id_user = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, user.getEmail());
+            statement.setString(2, user.getPasswordHash());
+            statement.setString(3, user.getUserRole().name());
+            statement.setBoolean(4, user.isActive());
+
+            if (user.getMechanic() == null) {
+                statement.setNull(5, Types.INTEGER);
+            } else {
+                statement.setInt(5, user.getMechanic().getIdMechanic());
+            }
+
+            statement.setInt(6, user.getIdUser());
+
+            statement.executeUpdate();
+        }
     }
 }

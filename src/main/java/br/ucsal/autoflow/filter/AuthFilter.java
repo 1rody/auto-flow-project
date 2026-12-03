@@ -14,6 +14,9 @@ import java.io.IOException;
 
 @WebFilter({
         "/me",
+        "/change-password",
+        "/change-email",
+        "/settings",
         "/clients",
         "/vehicles",
         "/mechanics",

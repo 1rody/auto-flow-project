@@ -31,10 +31,10 @@ INSERT INTO mechanic (name, telephone, speciality) VALUES
 
 -- 4. AppUsers 
 INSERT INTO app_user (email, password_hash, user_role, active, id_mechanic) VALUES
-('admin@autoflow.com.br', '$2a$10$hashExemploAdmin1234567890', 'ADMIN', TRUE, 1),
-('jorge.santos@autoflow.com.br', '$2a$10$hashExemploJorge1234567890', 'MECHANIC', TRUE, 2),
-('carlos.almeida@autoflow.com.br', '$2a$10$hashExemploCarlos123456789', 'MECHANIC', TRUE, 3),
-('pedro.henrique@autoflow.com.br', '$2a$10$hashExemploPedro1234567890', 'MECHANIC', FALSE, 4);
+('admin@autoflow.com.br', '$2a$10$9Z/0BLZW8wsKJIZs5ZxVYOvFMZ/MTx2JqN84bzc3w8xqTij2O1Qj6', 'ADMIN', TRUE, NULL),
+('jorge.santos@autoflow.com.br', '$2a$10$9Z/0BLZW8wsKJIZs5ZxVYOvFMZ/MTx2JqN84bzc3w8xqTij2O1Qj6', 'MECHANIC', TRUE, 1),
+('carlos.almeida@autoflow.com.br', '$2a$10$9Z/0BLZW8wsKJIZs5ZxVYOvFMZ/MTx2JqN84bzc3w8xqTij2O1Qj6', 'MECHANIC', TRUE, 2),
+('pedro.henrique@autoflow.com.br', '$2a$10$9Z/0BLZW8wsKJIZs5ZxVYOvFMZ/MTx2JqN84bzc3w8xqTij2O1Qj6', 'MECHANIC', FALSE, 3);
 
 -- 5. Parts 
 INSERT INTO part (name, description, quantity_in_stock, cost_price, sale_price) VALUES

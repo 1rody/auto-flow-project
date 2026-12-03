@@ -4,6 +4,7 @@
 -- ============================================================================
 
 -- 1. Remove as tabelas existentes
+DROP TABLE IF EXISTS setting CASCADE;
 DROP TABLE IF EXISTS payment CASCADE;
 DROP TABLE IF EXISTS quote CASCADE;
 DROP TABLE IF EXISTS service_order_service CASCADE;
@@ -147,4 +148,10 @@ CREATE TABLE payment (
         CHECK (payment_method IN ('CASH', 'PIX', 'CREDIT_CARD', 'DEBIT_CARD', 'BANK_TRANSFER')),
     CONSTRAINT fk_payment_quote
         FOREIGN KEY (id_quote) REFERENCES quote(id_quote) ON DELETE RESTRICT
+);
+
+-- 11. Setting
+CREATE TABLE setting (
+    setting_key VARCHAR(100) PRIMARY KEY,
+    setting_value VARCHAR(500)
 );

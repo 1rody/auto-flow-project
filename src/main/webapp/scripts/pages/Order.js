@@ -3,10 +3,13 @@ import { criarCartaoAprovacao, criarCartaoConclusao } from "../components/OrderC
 import { criarLinhaHistorico } from "../components/OrderRow.js";
 import { listarClientes } from "../services/ClientService.js";
 import { listarFuncionarios } from "../services/WorkerService.js";
+import { listarPecas } from "../services/PartService.js";
+import { listarServicos } from "../services/ServiceService.js";
+import { adicionarPeca, adicionarServico, listarItens } from "../services/OrderItemService.js";
 import { garantirVeiculo } from "../services/VehicleService.js";
 import { agora, listarPedidos, salvarPedido } from "../services/OrderService.js";
 import { criar, preencher } from "../utils/Dom.js";
-import { hoje } from "../utils/Format.js";
+import { hoje, moeda } from "../utils/Format.js";
 
 const formulario = document.querySelector(".order-form");
 const titulo = formulario.querySelector("h1");
@@ -17,7 +20,12 @@ const aviso = criar("p", { role: "status", class: "text-sm" });
 
 formulario.append(aviso);
 
+const secaoItens = document.querySelector("#order-items");
+const listaItens = document.querySelector("#order-items-list");
+
 let pedidos = [];
+let pecas = [];
+let servicos = [];
 let emEdicao = null;
 
 function mostrar(container, lista, criarCartao, acoes) {
@@ -82,8 +90,46 @@ function concluir(pedido, observacao) {
     });
 }
 
+async function desenharItens() {
+    if (!emEdicao) return;
+
+    try {
+        const itens = await listarItens(emEdicao.id);
+
+        listaItens.replaceChildren(...(itens.length === 0
+            ? [criar("li", { class: "muted", texto: "Nenhum item neste pedido." })]
+            : itens.map((item) => criar("li", {
+                texto: `${item.tipo}: ${item.nome} x${item.quantidade} — ${moeda(item.unitario * item.quantidade)}`,
+            }))));
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
+}
+
+async function adicionarItem(adicionar, lista, idCampo, idQuantidade) {
+    aviso.textContent = "";
+
+    const item = lista.find((atual) => String(atual.id) === campo(idCampo).value);
+    const quantidade = Number(campo(idQuantidade).value);
+
+    if (!item) return void (aviso.textContent = "Selecione o item.");
+    if (!Number.isInteger(quantidade) || quantidade < 1) return void (aviso.textContent = "Informe uma quantidade válida.");
+
+    try {
+        await adicionar(emEdicao.id, item, quantidade);
+        campo(idCampo).value = "";
+        campo(idQuantidade).value = "1";
+        await desenharItens();
+        await recarregar();
+        emEdicao = pedidos.find((pedido) => pedido.id === emEdicao.id) ?? emEdicao;
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
+}
+
 function sairDaEdicao() {
     emEdicao = null;
+    secaoItens.hidden = true;
     formulario.reset();
     for (const item of camposVeiculo) item.disabled = false;
     campo("order-client").disabled = false;
@@ -103,6 +149,9 @@ function iniciarEdicao(pedido) {
 
     campo("order-mechanic").value = String(pedido.idMecanico);
     campo("order-description").value = pedido.descricao ?? "";
+
+    secaoItens.hidden = false;
+    desenharItens();
 
     formulario.scrollIntoView({ behavior: "smooth" });
     campo("order-description").focus();
@@ -144,12 +193,33 @@ formulario.addEventListener("submit", async (evento) => {
 });
 
 document.querySelector("#order-cancel").addEventListener("click", sairDaEdicao);
+document.querySelector("#item-part-add").addEventListener("click", () =>
+    adicionarItem(adicionarPeca, pecas, "item-part", "item-part-qty")
+);
+document.querySelector("#item-service-add").addEventListener("click", () =>
+    adicionarItem(adicionarServico, servicos, "item-service", "item-service-qty")
+);
 
 async function iniciar() {
     preencher(document, { date: hoje() });
 
     try {
-        const [clientes, mecanicos] = await Promise.all([listarClientes(), listarFuncionarios()]);
+        const [clientes, mecanicos, listaPecas, listaServicos] = await Promise.all([
+            listarClientes(),
+            listarFuncionarios(),
+            listarPecas(),
+            listarServicos(),
+        ]);
+
+        pecas = listaPecas;
+        servicos = listaServicos;
+
+        campo("item-part").append(...pecas.map((peca) =>
+            criar("option", { value: String(peca.id), texto: `${peca.nome} (${moeda(peca.preco)})` })
+        ));
+        campo("item-service").append(...servicos.map((servico) =>
+            criar("option", { value: String(servico.id), texto: `${servico.nome} (${moeda(servico.preco)})` })
+        ));
 
         campo("order-client").append(...clientes.map((cliente) =>
             criar("option", { value: String(cliente.id), texto: cliente.nome })

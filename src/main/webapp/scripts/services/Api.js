@@ -22,6 +22,7 @@ function montarCorpo(parametros) {
 
 const mensagens = {
     400: "Dados inválidos. Confira os campos e tente novamente.",
+    403: "Senha atual incorreta.",
     404: "Registro não encontrado.",
     409: "Já existe um registro com esses dados (CPF ou email).",
 };
