@@ -1,18 +1,15 @@
--- ============================================================================
--- AutoFlow - Workshop Management System
--- DDL Script (PostgreSQL) - Aligned with Class Diagram (10 Tables - 3FN)
--- ============================================================================
 
-DROP TABLE IF EXISTS payment CASCADE;
-DROP TABLE IF EXISTS quote CASCADE;
-DROP TABLE IF EXISTS service_order_service CASCADE;
-DROP TABLE IF EXISTS service_order_part CASCADE;
-DROP TABLE IF EXISTS service_order CASCADE;
-DROP TABLE IF EXISTS service CASCADE;
-DROP TABLE IF EXISTS part CASCADE;
-DROP TABLE IF EXISTS mechanic CASCADE;
-DROP TABLE IF EXISTS vehicle CASCADE;
-DROP TABLE IF EXISTS client CASCADE;
+--DROP TABLE IF EXISTS payment CASCADE;
+--DROP TABLE IF EXISTS quote CASCADE;
+--DROP TABLE IF EXISTS service_order_service CASCADE;
+--DROP TABLE IF EXISTS service_order_part CASCADE;
+--DROP TABLE IF EXISTS service_order CASCADE;
+--DROP TABLE IF EXISTS service CASCADE;
+--DROP TABLE IF EXISTS part CASCADE;
+--DROP TABLE IF EXISTS app_user CASCADE;
+--DROP TABLE IF EXISTS mechanic CASCADE;
+--DROP TABLE IF EXISTS vehicle CASCADE;
+--DROP TABLE IF EXISTS client CASCADE;
 
 -- 1. Client
 CREATE TABLE client (
@@ -45,7 +42,22 @@ CREATE TABLE mechanic (
     speciality VARCHAR(60) NOT NULL
 );
 
--- 4. Part (Inventory)
+-- 4. AppUser (Authentication & Access Control)
+CREATE TABLE app_user (
+    id_user SERIAL PRIMARY KEY,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    user_role VARCHAR(20) NOT NULL
+        CHECK (user_role IN ('ADMIN', 'MECHANIC')),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    id_mechanic INT UNIQUE,
+    CONSTRAINT fk_app_user_mechanic
+        FOREIGN KEY (id_mechanic)
+        REFERENCES mechanic(id_mechanic)
+        ON DELETE RESTRICT
+);
+
+-- 5. Part (Inventory)
 CREATE TABLE part (
     id_part SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -55,7 +67,7 @@ CREATE TABLE part (
     sale_price NUMERIC(10, 2) NOT NULL CHECK (sale_price >= 0)
 );
 
--- 5. Service (Catalog)
+-- 6. Service (Catalog)
 CREATE TABLE service (
     id_service SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -63,7 +75,7 @@ CREATE TABLE service (
     labor_price NUMERIC(10, 2) NOT NULL CHECK (labor_price >= 0)
 );
 
--- 6. ServiceOrder
+-- 7. ServiceOrder
 CREATE TABLE service_order (
     id_service_order SERIAL PRIMARY KEY,
     id_vehicle INT NOT NULL,
@@ -79,7 +91,7 @@ CREATE TABLE service_order (
 
 CREATE INDEX idx_so_opening_date ON service_order(opening_date);
 
--- 7. ServiceOrderPart (Associative: ServiceOrder <-> Part)
+-- 8. ServiceOrderPart
 CREATE TABLE service_order_part (
     id_service_order_part SERIAL PRIMARY KEY,
     id_service_order INT NOT NULL,
@@ -92,7 +104,7 @@ CREATE TABLE service_order_part (
     CONSTRAINT uq_so_part UNIQUE (id_service_order, id_part)
 );
 
--- 8. ServiceOrderService (Associative: ServiceOrder <-> Service)
+-- 9. ServiceOrderService
 CREATE TABLE service_order_service (
     id_service_order_service SERIAL PRIMARY KEY,
     id_service_order INT NOT NULL,
@@ -104,7 +116,7 @@ CREATE TABLE service_order_service (
     CONSTRAINT uq_so_service UNIQUE (id_service_order, id_service)
 );
 
--- 9. Quote
+-- 10. Quote
 CREATE TABLE quote (
     id_quote SERIAL PRIMARY KEY,
     id_service_order INT NOT NULL,
@@ -115,7 +127,7 @@ CREATE TABLE quote (
     CONSTRAINT fk_quote_service_order FOREIGN KEY (id_service_order) REFERENCES service_order(id_service_order) ON DELETE CASCADE
 );
 
--- 10. Payment
+-- 11. Payment
 CREATE TABLE payment (
     id_payment SERIAL PRIMARY KEY,
     id_quote INT NOT NULL,
