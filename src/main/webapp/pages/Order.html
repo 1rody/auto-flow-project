@@ -62,66 +62,57 @@
             </header>
 
             <h2 class="section-title font-krona-one text-base">Cliente</h2>
-            <fieldset class="field">
-                <input type="text" id="client-name" name="client-name" placeholder=" " required>
-                <label for="client-name">Nome</label>
-            </fieldset>
-            <fieldset class="field">
-                <input type="email" id="client-email" name="client-email" placeholder=" ">
-                <label for="client-email">Email</label>
-            </fieldset>
-            <fieldset class="field">
-                <input type="tel" id="client-phone" name="client-phone" placeholder=" ">
-                <label for="client-phone">Telefone</label>
-            </fieldset>
+            <fieldset class="field field-select">
+                    <select id="order-client" name="order-client" required>
+                        <option value="" disabled selected>Selecione o cliente</option>
+                    </select>
+                    <label for="order-client">Cliente *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                </fieldset>
 
             <h2 class="section-title font-krona-one text-base">Dados do veículo</h2>
             <div class="grid grid-cols-2 gap-4">
                 <fieldset class="field">
-                    <input type="text" id="vehicle-model" name="vehicle-model" placeholder=" " required>
-                    <label for="vehicle-model">Modelo</label>
+                    <input type="text" id="vehicle-model" name="vehicle-model" placeholder=" " data-vehicle required>
+                    <label for="vehicle-model">Modelo *</label>
                 </fieldset>
                 <fieldset class="field">
-                    <input type="text" id="vehicle-brand" name="vehicle-brand" placeholder=" ">
-                    <label for="vehicle-brand">Marca</label>
+                    <input type="text" id="vehicle-brand" name="vehicle-brand" placeholder=" " data-vehicle required>
+                    <label for="vehicle-brand">Marca *</label>
                 </fieldset>
                 <fieldset class="field">
-                    <input type="text" id="vehicle-plate" name="vehicle-plate" placeholder=" ">
-                    <label for="vehicle-plate">Placa</label>
+                    <input type="text" id="vehicle-plate" name="vehicle-plate" placeholder=" " data-vehicle required>
+                    <label for="vehicle-plate">Placa *</label>
                 </fieldset>
                 <fieldset class="field">
-                    <input type="number" id="vehicle-year" name="vehicle-year" placeholder=" ">
-                    <label for="vehicle-year">Ano</label>
+                    <input type="number" id="vehicle-year" name="vehicle-year" placeholder=" " data-vehicle required>
+                    <label for="vehicle-year">Ano *</label>
                 </fieldset>
             </div>
+            <fieldset class="field field-select">
+                    <select data-vehicle id="vehicle-type" name="vehicle-type" required>
+                        <option value="CAR" selected>Carro</option>
+                        <option value="TRUCK">Caminhão</option>
+                    </select>
+                    <label for="vehicle-type">Tipo *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                </fieldset>
 
-            <h2 class="section-title font-krona-one text-base">Diagnóstico</h2>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="flex flex-col gap-4">
-                    <fieldset class="field">
-                        <input type="text" id="order-deadline" name="order-deadline" placeholder=" ">
-                        <label for="order-deadline">Prazo</label>
-                    </fieldset>
-                    <fieldset class="field">
-                        <input type="text" id="order-status" name="order-status" placeholder=" ">
-                        <label for="order-status">Situação</label>
-                    </fieldset>
-                    <fieldset class="field">
-                        <input type="number" id="order-value" name="order-value" step="0.01" placeholder=" ">
-                        <label for="order-value">Valor</label>
-                    </fieldset>
-                </div>
-                <fieldset class="field field-fill flex">
-                    <textarea id="order-parts" name="order-parts" placeholder=" "></textarea>
-                    <label for="order-parts">Lista de peças</label>
+            <h2 class="section-title font-krona-one text-base">Serviço</h2>
+            <fieldset class="field field-select">
+                    <select id="order-mechanic" name="order-mechanic" required>
+                        <option value="" disabled selected>Selecione o mecânico</option>
+                    </select>
+                    <label for="order-mechanic">Mecânico *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
                 </fieldset>
-            </div>
             <fieldset class="field">
-                <textarea id="order-description" name="order-description" rows="5" placeholder=" "></textarea>
-                <label for="order-description">Descrição</label>
+                <textarea id="order-description" name="order-description" rows="5" placeholder=" " required></textarea>
+                <label for="order-description">Descrição *</label>
             </fieldset>
 
             <button type="submit" class="btn-primary font-krona-one text-sm">REGISTRAR PEDIDO</button>
+            <button type="button" id="order-cancel" class="btn-outline font-krona-one text-sm">CANCELAR</button>
         </form>
 
         <section class="card order-column flex flex-col gap-4 p-6 rounded-2xl">

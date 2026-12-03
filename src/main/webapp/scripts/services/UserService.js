@@ -1,8 +1,12 @@
+import { requisitar } from "./Api.js";
+
 export async function buscarUsuario() {
+    const sessao = await requisitar("me");
+    let ultimoLogin = null;
+
     try {
-        const usuario = JSON.parse(sessionStorage.getItem("autoflow-usuario"));
-        if (usuario?.nome) return usuario;
+        ultimoLogin = JSON.parse(sessionStorage.getItem("autoflow-usuario"))?.ultimoLogin ?? null;
     } catch {}
 
-    return null;
+    return { nome: sessao.email, ultimoLogin };
 }

@@ -88,6 +88,39 @@ public class MechanicController extends HttpServlet {
         }
     }
 
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            int id = Integer.parseInt(request.getParameter("idMechanic"));
+
+            if (!mechanicDAO.delete(id)) {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("{\"success\":false,\"message\":\"Mechanic not found\"}");
+                return;
+            }
+
+            response.setStatus(HttpServletResponse.SC_OK);
+            response.getWriter().write("{\"success\":true}");
+
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("{\"success\":false,\"message\":\"Invalid mechanic id\"}");
+        } catch (SQLException e) {
+            if ("23503".equals(e.getSQLState())) {
+                response.setStatus(HttpServletResponse.SC_CONFLICT);
+                response.getWriter().write("{\"success\":false,\"message\":\"Mechanic is in use and cannot be deleted\"}");
+                return;
+            }
+
+            throw new ServletException("Error deleting mechanic", e);
+        }
+    }
+
     private String escape(String value) {
         if (value == null) return "";
 

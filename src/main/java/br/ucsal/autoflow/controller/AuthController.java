@@ -35,6 +35,7 @@ public class AuthController extends HttpServlet {
             request.changeSessionId();
 
             session.setAttribute("userId", user.getIdUser());
+            session.setAttribute("userEmail", user.getEmail());
             session.setAttribute("userRole", user.getUserRole());
 
             response.setStatus(HttpServletResponse.SC_OK);
