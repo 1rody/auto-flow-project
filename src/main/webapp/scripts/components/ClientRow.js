@@ -1,6 +1,6 @@
 import { criar, icone } from "../utils/Dom.js";
 
-export function criarLinhaCliente(cliente, { aoEditar, aoExcluir }) {
+export function criarLinhaCliente(cliente, { aoEditar }) {
     return criar("tr", {},
         criar("td", { texto: cliente.nome }),
         criar("td", { texto: cliente.cpf }),
@@ -8,7 +8,7 @@ export function criarLinhaCliente(cliente, { aoEditar, aoExcluir }) {
         criar("td", {},
             criar("div", { class: "flex items-center gap-2" },
                 criar("button", { type: "button", class: "icon-btn flex items-center justify-center", "aria-label": "Editar", aoClicar: () => aoEditar(cliente) }, icone("pencil")),
-                criar("button", { type: "button", class: "icon-btn flex items-center justify-center", "aria-label": "Excluir", aoClicar: () => aoExcluir(cliente) }, icone("trash")),
+                criar("button", { type: "button", class: "icon-btn flex items-center justify-center", "aria-label": "Excluir", title: "Exclusão ainda não disponível no servidor", disabled: "" }, icone("trash")),
             ),
         ),
     );
