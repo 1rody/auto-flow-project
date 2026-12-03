@@ -1,13 +1,54 @@
-import { criarRepositorio } from "../utils/Store.js";
 
-const seed = [
-    { id: 1, nome: "Mariana Souza", cpf: "444.444.444-44", telefone: "(71) 99999-1111" },
-    { id: 2, nome: "Roberto Mendes", cpf: "555.555.555-55", telefone: "(71) 98888-2222" },
-    { id: 3, nome: "Fernanda Lima", cpf: "666.666.666-66", telefone: "(71) 97777-3333" },
-];
+const API_URL = `${window.location.pathname.substring(0, window.location.pathname.indexOf("/", 1))}/clients`;
 
-const repositorio = criarRepositorio("autoflow-clientes", seed);
+export async function listarClientes() {
+    const response = await fetch(API_URL, {
+        credentials: "include"
+    });
 
-export const listarClientes = () => repositorio.listar();
-export const salvarCliente = (cliente) => repositorio.salvar(cliente);
-export const excluirCliente = (id) => repositorio.excluir(id);
+    if (!response.ok) {
+        throw new Error("Failed to retrieve clients.");
+    }
+
+    const dados = await response.json();
+
+    return dados.map((cliente) => ({
+        id: cliente.idClient,
+        nome: cliente.name,
+        cpf: cliente.cpf,
+        telefone: cliente.telephone,
+        email: cliente.email
+    }));
+}
+
+export async function salvarCliente(cliente) {
+    const dados = new URLSearchParams();
+
+    if (cliente.id) {
+        dados.append("idClient", cliente.id);
+    }
+
+    dados.append("name", cliente.nome ?? "");
+    dados.append("telephone", cliente.telefone ?? "");
+    dados.append("email", cliente.email ?? "");
+    dados.append("cpf", cliente.cpf ?? "");
+
+    const response = await fetch(API_URL, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: dados.toString()
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to save client.");
+    }
+
+    return await response.json();
+}
+
+export async function excluirCliente(id) {
+    throw new Error("Client deletion is not available yet.");
+}

@@ -1,4 +1,4 @@
-const urlLogin = new URL("../../login", import.meta.url);
+const urlLogin = window.location.origin + "/AutoFlow-1.0-SNAPSHOT/login";
 
 export async function entrar(email, senha) {
     const resposta = await fetch(urlLogin, {
