@@ -1,112 +1,139 @@
--- DDL - Sistema de Gestão de Oficina Mecânica (Oficina do Seu Jorge - 3FN)
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+--DROP TABLE IF EXISTS payment CASCADE;
+--DROP TABLE IF EXISTS quote CASCADE;
+--DROP TABLE IF EXISTS service_order_service CASCADE;
+--DROP TABLE IF EXISTS service_order_part CASCADE;
+--DROP TABLE IF EXISTS service_order CASCADE;
+--DROP TABLE IF EXISTS service CASCADE;
+--DROP TABLE IF EXISTS part CASCADE;
+--DROP TABLE IF EXISTS app_user CASCADE;
+--DROP TABLE IF EXISTS mechanic CASCADE;
+--DROP TABLE IF EXISTS vehicle CASCADE;
+--DROP TABLE IF EXISTS client CASCADE;
 
-DROP TABLE IF EXISTS faturamento CASCADE;
-DROP TABLE IF EXISTS os_peca CASCADE;
-DROP TABLE IF EXISTS os_servico CASCADE;
-DROP TABLE IF EXISTS ordem_servico CASCADE;
-DROP TABLE IF EXISTS peca CASCADE;
-DROP TABLE IF EXISTS funcionario CASCADE;
-DROP TABLE IF EXISTS veiculo CASCADE;
-DROP TABLE IF EXISTS cliente CASCADE;
-
-CREATE TABLE cliente (
-    id_cliente INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(14) NOT NULL UNIQUE,
-    telefone VARCHAR(20) NOT NULL
+-- 1. Client
+CREATE TABLE client (
+    id_client SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    cpf VARCHAR(14) NOT NULL UNIQUE
 );
 
-CREATE TABLE veiculo (
-    id_veiculo INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_cliente INT NOT NULL,
-    placa VARCHAR(10) NOT NULL UNIQUE,
-    tipo VARCHAR(15) NOT NULL CHECK (tipo IN ('CARRO', 'CAMINHAO')),
-    marca VARCHAR(50) NOT NULL,
-    modelo VARCHAR(50) NOT NULL,
-    ano INT NOT NULL CHECK (ano >= 1900),
-    CONSTRAINT fk_veiculo_cliente FOREIGN KEY (id_cliente)
-        REFERENCES cliente(id_cliente) ON DELETE RESTRICT
+CREATE INDEX idx_client_name ON client(name);
+
+-- 2. Vehicle
+CREATE TABLE vehicle (
+    id_vehicle SERIAL PRIMARY KEY,
+    id_client INT NOT NULL,
+    license_plate VARCHAR(10) NOT NULL UNIQUE,
+    model VARCHAR(50) NOT NULL,
+    brand VARCHAR(50) NOT NULL,
+    year INT NOT NULL CHECK (year >= 1900),
+    type VARCHAR(15) NOT NULL CHECK (type IN ('CAR', 'TRUCK')),
+    CONSTRAINT fk_vehicle_client FOREIGN KEY (id_client) REFERENCES client(id_client) ON DELETE RESTRICT
 );
 
-CREATE TABLE funcionario (
-    id_funcionario INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(14) NOT NULL UNIQUE,
-    cargo VARCHAR(30) NOT NULL DEFAULT 'MECANICO'
-        CHECK (cargo IN ('MECANICO', 'ATENDENTE', 'ADMINISTRADOR')),
-    tipo_vinculo VARCHAR(15) NOT NULL
-        CHECK (tipo_vinculo IN ('CLT', 'TERCEIRIZADO')),
-    cnpj_terceirizado VARCHAR(18),
-    especialidade VARCHAR(60) NOT NULL,
-    data_admissao DATE NOT NULL DEFAULT CURRENT_DATE,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
-    login VARCHAR(50) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL
+-- 3. Mechanic
+CREATE TABLE mechanic (
+    id_mechanic SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20) NOT NULL,
+    speciality VARCHAR(60) NOT NULL
 );
 
-CREATE TABLE peca (
-    id_peca INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    codigo VARCHAR(50) NOT NULL UNIQUE,
-    descricao VARCHAR(120) NOT NULL,
-    custo NUMERIC(10,2) NOT NULL CHECK (custo >= 0),
-    preco NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
-    estoque INT NOT NULL DEFAULT 0 CHECK (estoque >= 0)
+-- 4. AppUser (Authentication & Access Control)
+CREATE TABLE app_user (
+    id_user SERIAL PRIMARY KEY,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    user_role VARCHAR(20) NOT NULL
+        CHECK (user_role IN ('ADMIN', 'MECHANIC')),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    id_mechanic INT UNIQUE,
+    CONSTRAINT fk_app_user_mechanic
+        FOREIGN KEY (id_mechanic)
+        REFERENCES mechanic(id_mechanic)
+        ON DELETE RESTRICT
 );
 
-CREATE TABLE ordem_servico (
-    id_os INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_veiculo INT NOT NULL,
-    id_funcionario INT NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'ORCAMENTO'
-        CHECK (status IN ('ORCAMENTO', 'APROVADA', 'EM_ANDAMENTO', 'CONCLUIDA', 'RECUSADA')),
-    data_abertura TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    data_aprovacao TIMESTAMP,
-    data_conclusao TIMESTAMP,
-    quilometragem INT CHECK (quilometragem >= 0),
-    descricao_diagnostico TEXT NOT NULL,
-    CONSTRAINT fk_os_veiculo FOREIGN KEY (id_veiculo)
-        REFERENCES veiculo(id_veiculo) ON DELETE RESTRICT,
-    CONSTRAINT fk_os_funcionario FOREIGN KEY (id_funcionario)
-        REFERENCES funcionario(id_funcionario) ON DELETE RESTRICT,
-    CONSTRAINT chk_datas_os CHECK (data_conclusao IS NULL OR data_conclusao >= data_abertura),
-    CONSTRAINT chk_conclusao_status CHECK (status <> 'CONCLUIDA' OR data_conclusao IS NOT NULL)
+-- 5. Part (Inventory)
+CREATE TABLE part (
+    id_part SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(200),
+    quantity_in_stock INT NOT NULL DEFAULT 0 CHECK (quantity_in_stock >= 0),
+    cost_price NUMERIC(10, 2) NOT NULL CHECK (cost_price >= 0),
+    sale_price NUMERIC(10, 2) NOT NULL CHECK (sale_price >= 0)
 );
 
-CREATE TABLE os_servico (
-    id_os_servico INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_os INT NOT NULL,
-    descricao_servico VARCHAR(150) NOT NULL,
-    valor_mao_obra NUMERIC(10,2) NOT NULL CHECK (valor_mao_obra >= 0),
-    CONSTRAINT fk_os_servico_os FOREIGN KEY (id_os)
-        REFERENCES ordem_servico(id_os) ON DELETE RESTRICT
+-- 6. Service (Catalog)
+CREATE TABLE service (
+    id_service SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(200),
+    labor_price NUMERIC(10, 2) NOT NULL CHECK (labor_price >= 0)
 );
 
-CREATE TABLE os_peca (
-    id_os_peca INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_os INT NOT NULL,
-    id_peca INT NOT NULL,
-    quantidade INT NOT NULL CHECK (quantidade > 0),
-    custo_unitario NUMERIC(10,2) NOT NULL CHECK (custo_unitario >= 0),
-    valor_unitario NUMERIC(10,2) NOT NULL CHECK (valor_unitario >= 0),
-    CONSTRAINT uq_os_peca UNIQUE (id_os, id_peca),
-    CONSTRAINT fk_os_peca_os FOREIGN KEY (id_os)
-        REFERENCES ordem_servico(id_os) ON DELETE RESTRICT,
-    CONSTRAINT fk_os_peca_peca FOREIGN KEY (id_peca)
-        REFERENCES peca(id_peca) ON DELETE RESTRICT
+-- 7. ServiceOrder
+CREATE TABLE service_order (
+    id_service_order SERIAL PRIMARY KEY,
+    id_vehicle INT NOT NULL,
+    id_mechanic INT NOT NULL,
+    opening_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completion_date TIMESTAMP NULL,
+    description TEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN'
+        CHECK (status IN ('OPEN', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED')),
+    CONSTRAINT fk_so_vehicle FOREIGN KEY (id_vehicle) REFERENCES vehicle(id_vehicle) ON DELETE RESTRICT,
+    CONSTRAINT fk_so_mechanic FOREIGN KEY (id_mechanic) REFERENCES mechanic(id_mechanic) ON DELETE RESTRICT
 );
 
-CREATE TABLE faturamento (
-    id_faturamento INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    id_os INT NOT NULL UNIQUE,
-    forma_pagamento VARCHAR(30) NOT NULL
-        CHECK (forma_pagamento IN ('PIX', 'DINHEIRO', 'CARTAO_CREDITO', 'CARTAO_DEBITO')),
-    valor_final NUMERIC(10,2) NOT NULL CHECK (valor_final >= 0),
-    data_faturamento DATE NOT NULL DEFAULT CURRENT_DATE,
-    CONSTRAINT fk_faturamento_os FOREIGN KEY (id_os)
-        REFERENCES ordem_servico(id_os) ON DELETE RESTRICT
+CREATE INDEX idx_so_opening_date ON service_order(opening_date);
+
+-- 8. ServiceOrderPart
+CREATE TABLE service_order_part (
+    id_service_order_part SERIAL PRIMARY KEY,
+    id_service_order INT NOT NULL,
+    id_part INT NOT NULL,
+    unit_price NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0),
+    unit_cost NUMERIC(10, 2) NOT NULL CHECK (unit_cost >= 0),
+    quantity INT NOT NULL CHECK (quantity > 0),
+    CONSTRAINT fk_sop_service_order FOREIGN KEY (id_service_order) REFERENCES service_order(id_service_order) ON DELETE CASCADE,
+    CONSTRAINT fk_sop_part FOREIGN KEY (id_part) REFERENCES part(id_part) ON DELETE RESTRICT,
+    CONSTRAINT uq_so_part UNIQUE (id_service_order, id_part)
 );
 
-CREATE INDEX idx_os_data_abertura ON ordem_servico (data_abertura);
-CREATE INDEX idx_cliente_nome ON cliente (nome);
+-- 9. ServiceOrderService
+CREATE TABLE service_order_service (
+    id_service_order_service SERIAL PRIMARY KEY,
+    id_service_order INT NOT NULL,
+    id_service INT NOT NULL,
+    labor_price NUMERIC(10, 2) NOT NULL CHECK (labor_price >= 0),
+    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
+    CONSTRAINT fk_sos_service_order FOREIGN KEY (id_service_order) REFERENCES service_order(id_service_order) ON DELETE CASCADE,
+    CONSTRAINT fk_sos_service FOREIGN KEY (id_service) REFERENCES service(id_service) ON DELETE RESTRICT,
+    CONSTRAINT uq_so_service UNIQUE (id_service_order, id_service)
+);
+
+-- 10. Quote
+CREATE TABLE quote (
+    id_quote SERIAL PRIMARY KEY,
+    id_service_order INT NOT NULL,
+    creation_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    total_amount NUMERIC(10, 2) NOT NULL CHECK (total_amount >= 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING'
+        CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED')),
+    CONSTRAINT fk_quote_service_order FOREIGN KEY (id_service_order) REFERENCES service_order(id_service_order) ON DELETE CASCADE
+);
+
+-- 11. Payment
+CREATE TABLE payment (
+    id_payment SERIAL PRIMARY KEY,
+    id_quote INT NOT NULL,
+    payment_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    amount NUMERIC(10, 2) NOT NULL CHECK (amount > 0),
+    payment_method VARCHAR(25) NOT NULL
+        CHECK (payment_method IN ('CASH', 'PIX', 'CREDIT_CARD', 'DEBIT_CARD', 'BANK_TRANSFER')),
+    CONSTRAINT fk_payment_quote FOREIGN KEY (id_quote) REFERENCES quote(id_quote) ON DELETE RESTRICT
+);
