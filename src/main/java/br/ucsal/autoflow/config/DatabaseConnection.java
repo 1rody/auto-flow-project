@@ -13,13 +13,33 @@ public class DatabaseConnection {
             .ignoreIfMissing()
             .load();
 
-    private static final String URL  = dotenv.get("DB_URL");
+    private static String getConfig(String key) {
+        String value = System.getenv(key);
 
-    private static final String USER = dotenv.get("DB_USER");
+        if (value == null || value.isBlank()) {
+            value = dotenv.get(key);
+        }
 
-    private static final String PASSWORD = dotenv.get("DB_PASSWORD");
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing database configuration: " + key
+            );
+        }
+
+        return value;
+    }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        String url = getConfig("DB_URL");
+        String user = getConfig("DB_USER");
+        String password = getConfig("DB_PASSWORD");
+
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("PostgreSQL JDBC Driver not found.", e);
+        }
+
+        return DriverManager.getConnection(url, user, password);
     }
 }
