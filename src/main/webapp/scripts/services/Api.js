@@ -20,6 +20,12 @@ function montarCorpo(parametros) {
     return corpo;
 }
 
+const mensagens = {
+    400: "Dados inválidos. Confira os campos e tente novamente.",
+    404: "Registro não encontrado.",
+    409: "Este registro está em uso e não pode ser excluído.",
+};
+
 export async function requisitar(caminho, { metodo = "GET", parametros } = {}) {
     const opcoes = { method: metodo, credentials: "include" };
 
@@ -42,7 +48,10 @@ export async function requisitar(caminho, { metodo = "GET", parametros } = {}) {
     }
 
     if (!resposta.ok) {
-        throw new ErroApi(resposta.status, "O servidor não conseguiu concluir a operação.");
+        throw new ErroApi(
+            resposta.status,
+            mensagens[resposta.status] ?? "O servidor não conseguiu concluir a operação.",
+        );
     }
 
     const tipo = resposta.headers.get("content-type") ?? "";

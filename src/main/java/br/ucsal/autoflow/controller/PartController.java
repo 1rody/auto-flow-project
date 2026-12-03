@@ -87,6 +87,39 @@ public class PartController extends HttpServlet {
         }
     }
 
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            int id = Integer.parseInt(request.getParameter("idPart"));
+
+            if (!partDAO.delete(id)) {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("{\"success\":false,\"message\":\"Part not found\"}");
+                return;
+            }
+
+            response.setStatus(HttpServletResponse.SC_OK);
+            response.getWriter().write("{\"success\":true}");
+
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("{\"success\":false,\"message\":\"Invalid part id\"}");
+        } catch (SQLException e) {
+            if ("23503".equals(e.getSQLState())) {
+                response.setStatus(HttpServletResponse.SC_CONFLICT);
+                response.getWriter().write("{\"success\":false,\"message\":\"Part is in use and cannot be deleted\"}");
+                return;
+            }
+
+            throw new ServletException("Error deleting part", e);
+        }
+    }
+
     private String escape(String value) {
         if (value == null) return "";
 

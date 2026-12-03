@@ -95,6 +95,18 @@ public class PartDAO {
         }
     }
 
+    public boolean delete(int idPart) throws SQLException {
+        String sql = "DELETE FROM part WHERE id_part = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, idPart);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
     private Part mapResult(ResultSet result) throws SQLException {
         Part part = new Part();
 

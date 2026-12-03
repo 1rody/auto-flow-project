@@ -1,7 +1,7 @@
 import { preencherSidebar } from "../components/Sidebar.js";
 import { desenharPaginacao, paginar, textoResumo } from "../components/Pagination.js";
 import { criarLinhaCliente } from "../components/ClientRow.js";
-import { listarClientes, salvarCliente } from "../services/ClientService.js";
+import { excluirCliente, listarClientes, salvarCliente } from "../services/ClientService.js";
 import { criar } from "../utils/Dom.js";
 import { normalizar } from "../utils/Format.js";
 
@@ -33,7 +33,7 @@ function desenhar() {
     paginaAtual = resultado.pagina;
 
     tabela.replaceChildren(
-        ...resultado.itens.map((cliente) => criarLinhaCliente(cliente, { aoEditar: iniciarEdicao })),
+        ...resultado.itens.map((cliente) => criarLinhaCliente(cliente, { aoEditar: iniciarEdicao, aoExcluir: excluir })),
     );
     resumo.textContent = textoResumo(resultado, "cliente", "clientes");
     desenharPaginacao(paginacao, resultado, irParaPagina);
@@ -72,6 +72,20 @@ function iniciarEdicao(cliente) {
     campo("client-email").value = cliente.email ?? "";
 
     campo("client-name").focus();
+}
+
+async function excluir(cliente) {
+    if (!window.confirm(`Excluir o cliente "${cliente.nome}"?`)) return;
+
+    aviso.textContent = "";
+
+    try {
+        await excluirCliente(cliente.id);
+        if (emEdicao?.id === cliente.id) sairDaEdicao();
+        await recarregar();
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
 }
 
 formulario.addEventListener("submit", async (evento) => {

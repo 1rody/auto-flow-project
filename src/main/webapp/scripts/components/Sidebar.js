@@ -21,14 +21,14 @@ export async function preencherSidebar() {
     const sidebar = document.querySelector("#sidebar");
     if (!sidebar) return;
 
-    const usuario = await buscarUsuario();
+    sidebar.querySelector('button[type="button"]')?.addEventListener("click", sair);
 
-    if (usuario) {
+    try {
+        const usuario = await buscarUsuario();
+
         preencher(sidebar, {
             username: usuario.nome,
-            "last-login": `Último login ${diaMes(usuario.ultimoLogin)}`,
+            "last-login": usuario.ultimoLogin ? `Último login ${diaMes(usuario.ultimoLogin)}` : "",
         });
-    }
-
-    sidebar.querySelector('button[type="button"]')?.addEventListener("click", sair);
+    } catch {}
 }

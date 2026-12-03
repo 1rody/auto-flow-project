@@ -1,24 +1,25 @@
 import { preencherSidebar } from "../components/Sidebar.js";
 import { desenharPaginacao, paginar, textoResumo } from "../components/Pagination.js";
 import { criarItemFuncionario } from "../components/WorkerItem.js";
-import { excluirFuncionario, listarCargos, listarFuncionarios, salvarFuncionario } from "../services/WorkerService.js";
+import { excluirFuncionario, listarFuncionarios, salvarFuncionario } from "../services/WorkerService.js";
 import { criar } from "../utils/Dom.js";
 import { normalizar } from "../utils/Format.js";
 
 const porPagina = 5;
 
 const busca = document.querySelector("#worker-search");
-const campoCargo = document.querySelector("#worker-role");
 const lista = document.querySelector("#worker-list");
+const resumo = document.querySelector("#workers-summary");
+const paginacao = document.querySelector("#workers-pagination");
 const formulario = document.querySelector("main.workers form");
 const titulo = formulario.querySelector("h2");
 const botaoSalvar = formulario.querySelector('button[type="submit"]');
 const campo = (nome) => formulario.elements.namedItem(nome);
-const resumo = document.querySelector("#workers-summary");
-const paginacao = document.querySelector("#workers-pagination");
+const aviso = criar("p", { role: "status", class: "text-sm" });
+
+formulario.append(aviso);
 
 let funcionarios = [];
-let cargos = new Map();
 let paginaAtual = 1;
 let emEdicao = null;
 
@@ -33,7 +34,7 @@ function desenhar() {
 
     lista.replaceChildren(
         ...resultado.itens.map((funcionario) =>
-            criarItemFuncionario(funcionario, cargos.get(funcionario.cargo), { aoEditar: iniciarEdicao, aoExcluir: excluir })
+            criarItemFuncionario(funcionario, { aoEditar: iniciarEdicao, aoExcluir: excluir })
         ),
     );
     resumo.textContent = textoResumo(resultado, "funcionário", "funcionários");
@@ -46,8 +47,12 @@ function irParaPagina(numero) {
 }
 
 async function recarregar() {
-    funcionarios = await listarFuncionarios();
-    desenhar();
+    try {
+        funcionarios = await listarFuncionarios();
+        desenhar();
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
 }
 
 function sairDaEdicao() {
@@ -59,12 +64,12 @@ function sairDaEdicao() {
 
 function iniciarEdicao(funcionario) {
     emEdicao = funcionario;
+    aviso.textContent = "";
     titulo.textContent = "Editar Funcionário";
     botaoSalvar.lastChild.textContent = "Salvar alterações";
 
     campo("worker-name").value = funcionario.nome;
-    campo("worker-role").value = funcionario.cargo;
-    campo("worker-cpf").value = funcionario.cpf ?? "";
+    campo("worker-speciality").value = funcionario.especialidade ?? "";
     campo("worker-phone").value = funcionario.telefone ?? "";
 
     campo("worker-name").focus();
@@ -73,40 +78,40 @@ function iniciarEdicao(funcionario) {
 async function excluir(funcionario) {
     if (!window.confirm(`Excluir o funcionário "${funcionario.nome}"?`)) return;
 
-    if (emEdicao?.id === funcionario.id) sairDaEdicao();
-    await excluirFuncionario(funcionario.id);
-    await recarregar();
+    aviso.textContent = "";
+
+    try {
+        await excluirFuncionario(funcionario.id);
+        if (emEdicao?.id === funcionario.id) sairDaEdicao();
+        await recarregar();
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
 }
 
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+    aviso.textContent = "";
+    botaoSalvar.disabled = true;
 
-    await salvarFuncionario({
-        ativo: true,
-        ...emEdicao,
-        nome: campo("worker-name").value.trim(),
-        cargo: campo("worker-role").value,
-        cpf: campo("worker-cpf").value.trim(),
-        telefone: campo("worker-phone").value.trim(),
-    });
+    try {
+        await salvarFuncionario({
+            id: emEdicao?.id,
+            nome: campo("worker-name").value.trim(),
+            especialidade: campo("worker-speciality").value.trim(),
+            telefone: campo("worker-phone").value.trim(),
+        });
 
-    sairDaEdicao();
-    await recarregar();
+        sairDaEdicao();
+        await recarregar();
+    } catch (erro) {
+        aviso.textContent = erro.message;
+    }
+
+    botaoSalvar.disabled = false;
 });
 
-async function iniciar() {
-    const [listaFuncionarios, listaCargos] = await Promise.all([listarFuncionarios(), listarCargos()]);
-
-    funcionarios = listaFuncionarios;
-    cargos = new Map(listaCargos.map((cargo) => [cargo.codigo, cargo.nome]));
-
-    campoCargo.append(...listaCargos.map((cargo) =>
-        criar("option", { value: cargo.codigo, texto: cargo.nome })
-    ));
-
-    busca.addEventListener("input", () => irParaPagina(1));
-    desenhar();
-}
+busca.addEventListener("input", () => irParaPagina(1));
 
 preencherSidebar();
-iniciar();
+recarregar();

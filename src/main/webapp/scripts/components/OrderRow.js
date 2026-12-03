@@ -2,11 +2,10 @@ import { criar } from "../utils/Dom.js";
 import { data, moeda } from "../utils/Format.js";
 
 export const rotulosStatus = {
-    pendente: "Aguardando aprovação",
-    aprovado: "Aprovado",
-    andamento: "Em Andamento",
-    finalizado: "Concluído",
-    recusado: "Recusado",
+    OPEN: "Aguardando aprovação",
+    IN_PROGRESS: "Em Andamento",
+    COMPLETED: "Concluído",
+    CANCELLED: "Recusado",
 };
 
 function celulaVeiculo(pedido) {
@@ -20,9 +19,9 @@ export function criarLinhaDashboard(pedido) {
         criar("td", { texto: `#${pedido.id}` }),
         criar("td", { texto: pedido.cliente }),
         celulaVeiculo(pedido),
-        criar("td", { texto: pedido.servico }),
+        criar("td", { texto: pedido.descricao }),
         criar("td", { texto: rotulosStatus[pedido.status] }),
-        criar("td", { texto: data(pedido.data) }),
+        criar("td", { texto: data(pedido.abertura) }),
     );
 }
 
@@ -33,6 +32,6 @@ export function criarLinhaHistorico(pedido) {
         celulaVeiculo(pedido),
         criar("td", { texto: moeda(pedido.valor) }),
         criar("td", { texto: rotulosStatus[pedido.status] }),
-        criar("td", { texto: data(pedido.data) }),
+        criar("td", { texto: data(pedido.abertura) }),
     );
 }

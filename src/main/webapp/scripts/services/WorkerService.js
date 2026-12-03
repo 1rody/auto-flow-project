@@ -1,18 +1,31 @@
+import { requisitar } from "./Api.js";
 
-const cargos = [
-    { codigo: "mechanic", nome: "Mecânico" },
-    { codigo: "attendant", nome: "Atendente" },
-    { codigo: "assistant", nome: "Assistente Administrativo" },
-];
+function paraInterface(mecanico) {
+    return {
+        id: mecanico.idMechanic,
+        nome: mecanico.name,
+        telefone: mecanico.telephone,
+        especialidade: mecanico.speciality,
+    };
+}
 
-import { criarRepositorio } from "../utils/Store.js";
+export async function listarFuncionarios() {
+    const mecanicos = await requisitar("mechanics");
+    return mecanicos.map(paraInterface);
+}
 
-const repositorio = criarRepositorio("autoflow-funcionarios", []);
+export async function excluirFuncionario(id) {
+    await requisitar(`mechanics?idMechanic=${id}`, { metodo: "DELETE" });
+}
 
-export const listarFuncionarios = () => repositorio.listar();
-export const salvarFuncionario = (funcionario) => repositorio.salvar(funcionario);
-export const excluirFuncionario = (id) => repositorio.excluir(id);
-
-export async function listarCargos() {
-    return cargos;
+export async function salvarFuncionario(funcionario) {
+    await requisitar("mechanics", {
+        metodo: "POST",
+        parametros: {
+            idMechanic: funcionario.id,
+            name: funcionario.nome,
+            telephone: funcionario.telefone,
+            speciality: funcionario.especialidade,
+        },
+    });
 }

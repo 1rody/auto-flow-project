@@ -62,12 +62,6 @@
                 <img src="../assets/icons/search.svg" alt="" class="invert-dark">
                 <input type="search" id="part-search" name="part-search" placeholder="Buscar peça...">
             </div>
-            <div class="select card flex items-center rounded-2xl px-4 gap-3">
-                <select id="part-category" name="part-category">
-                    <option value="">Todas as categorias</option>
-                </select>
-                <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
-            </div>
         </section>
 
         <section class="card flex flex-col gap-4 p-6 rounded-2xl">
@@ -77,7 +71,7 @@
                         <tr>
                             <th>Imagem</th>
                             <th>Nome da peça</th>
-                            <th>Categoria</th>
+                            <th>Descrição</th>
                             <th>Quantidade</th>
                             <th>Preço Unitário</th>
                             <th>Status</th>
@@ -100,20 +94,21 @@
                     <input type="text" id="part-name" name="part-name" placeholder=" " required>
                     <label for="part-name">Nome da peça *</label>
                 </fieldset>
-                <fieldset class="field field-select">
-                    <select id="part-form-category" name="part-form-category" required>
-                        <option value="" disabled selected>Selecione a categoria</option>
-                    </select>
-                    <label for="part-form-category">Categoria *</label>
-                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                <fieldset class="field">
+                    <input type="text" id="part-description" name="part-description" placeholder=" ">
+                    <label for="part-description">Descrição</label>
                 </fieldset>
                 <fieldset class="field">
                     <input type="number" id="part-quantity" name="part-quantity" min="0" step="1" placeholder=" " required>
                     <label for="part-quantity">Quantidade *</label>
                 </fieldset>
                 <fieldset class="field">
-                    <input type="number" id="part-price" name="part-price" min="0" step="0.01" placeholder=" " required>
-                    <label for="part-price">Preço unitário *</label>
+                    <input type="number" id="part-cost" name="part-cost" placeholder=" " min="0" step="0.01" required>
+                    <label for="part-cost">Preço de custo *</label>
+                </fieldset>
+                <fieldset class="field">
+                    <input type="number" id="part-price" name="part-price" placeholder=" " min="0" step="0.01" required>
+                    <label for="part-price">Preço de venda *</label>
                 </fieldset>
                 <div class="flex gap-2">
                     <button type="submit" class="btn-primary font-krona-one text-sm">SALVAR</button>

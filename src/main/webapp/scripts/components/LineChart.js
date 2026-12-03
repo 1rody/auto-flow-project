@@ -14,7 +14,7 @@ export function desenharGrafico(area, valores, titulo) {
     if (!contexto) return;
 
     const base = tela.height - 7;
-    const maior = Math.max(...valores);
+    const maior = Math.max(...valores) || 1;
     const passo = (tela.width - 14) / (valores.length - 1);
     const pontos = valores.map((valor, indice) => [
         7 + indice * passo,
