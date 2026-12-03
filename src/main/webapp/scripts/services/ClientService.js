@@ -15,10 +15,6 @@ export async function listarClientes() {
     return clientes.map(paraInterface);
 }
 
-export async function excluirCliente(id) {
-    await requisitar(`clients?idClient=${id}`, { metodo: "DELETE" });
-}
-
 export async function salvarCliente(cliente) {
     await requisitar("clients", {
         metodo: "POST",

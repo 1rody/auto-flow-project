@@ -71,14 +71,15 @@ public class MechanicController extends HttpServlet {
             mechanic.setTelephone(request.getParameter("telephone"));
             mechanic.setSpeciality(request.getParameter("speciality"));
 
-            if (mechanic.getIdMechanic() == 0) {
-                mechanicDAO.save(mechanic);
+            int savedId = mechanic.getIdMechanic();
+            if (savedId == 0) {
+                savedId = mechanicDAO.save(mechanic);
             } else {
                 mechanicDAO.update(mechanic);
             }
 
             response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
+            response.getWriter().write("{\"success\":true,\"idMechanic\":" + savedId + "}");
 
         } catch (SQLException | IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
@@ -91,33 +92,22 @@ public class MechanicController extends HttpServlet {
     @Override
     protected void doDelete(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-
         try {
             int id = Integer.parseInt(request.getParameter("idMechanic"));
-
-            if (!mechanicDAO.delete(id)) {
-                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                response.getWriter().write("{\"success\":false,\"message\":\"Mechanic not found\"}");
-                return;
+            if (mechanicDAO.delete(id)) {
+                response.setStatus(HttpServletResponse.SC_OK);
+                response.getWriter().write("{\"success\":true}");
+            } else {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Mechanic not found");
             }
-
-            response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
-
-        } catch (NumberFormatException e) {
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            response.getWriter().write("{\"success\":false,\"message\":\"Invalid mechanic id\"}");
         } catch (SQLException e) {
             if ("23503".equals(e.getSQLState())) {
-                response.setStatus(HttpServletResponse.SC_CONFLICT);
-                response.getWriter().write("{\"success\":false,\"message\":\"Mechanic is in use and cannot be deleted\"}");
-                return;
+                response.sendError(HttpServletResponse.SC_CONFLICT, "Mechanic is linked to a user or service order");
+            } else {
+                throw new ServletException("Error deleting mechanic", e);
             }
-
-            throw new ServletException("Error deleting mechanic", e);
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid mechanic id");
         }
     }
 

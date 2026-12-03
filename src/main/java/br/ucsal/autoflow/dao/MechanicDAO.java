@@ -90,12 +90,9 @@ public class MechanicDAO {
 
     public boolean delete(int idMechanic) throws SQLException {
         String sql = "DELETE FROM mechanic WHERE id_mechanic = ?";
-
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setInt(1, idMechanic);
-
             return statement.executeUpdate() > 0;
         }
     }

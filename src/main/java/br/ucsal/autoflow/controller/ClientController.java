@@ -69,51 +69,18 @@ public class ClientController extends HttpServlet {
                     request.getParameter("cpf")
             );
 
-            if (client.getIdClient() == 0) {
-                int generatedId = clientDAO.save(client);
-                client.setIdClient(generatedId);
+            int savedId = client.getIdClient();
+            if (savedId == 0) {
+                savedId = clientDAO.save(client);
             } else {
                 clientDAO.update(client);
             }
 
             response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
+            response.getWriter().write("{\"success\":true,\"idClient\":" + savedId + "}");
 
         } catch (SQLException | NumberFormatException e) {
             throw new ServletException("Error saving client", e);
-        }
-    }
-
-    @Override
-    protected void doDelete(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-
-        try {
-            int id = Integer.parseInt(request.getParameter("idClient"));
-
-            if (!clientDAO.delete(id)) {
-                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                response.getWriter().write("{\"success\":false,\"message\":\"Client not found\"}");
-                return;
-            }
-
-            response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
-
-        } catch (NumberFormatException e) {
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            response.getWriter().write("{\"success\":false,\"message\":\"Invalid client id\"}");
-        } catch (SQLException e) {
-            if ("23503".equals(e.getSQLState())) {
-                response.setStatus(HttpServletResponse.SC_CONFLICT);
-                response.getWriter().write("{\"success\":false,\"message\":\"Client is in use and cannot be deleted\"}");
-                return;
-            }
-
-            throw new ServletException("Error deleting client", e);
         }
     }
 

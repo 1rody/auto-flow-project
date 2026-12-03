@@ -1,9 +1,10 @@
 import { preencherSidebar } from "../components/Sidebar.js";
 import { criarLinhaDashboard } from "../components/OrderRow.js";
 import { desenharGrafico } from "../components/LineChart.js";
+import { listarPedidos } from "../services/OrderService.js";
 import { buscarResumo } from "../services/DashboardService.js";
 import { criar, icone, preencher } from "../utils/Dom.js";
-import { moeda, numero } from "../utils/Format.js";
+import { moeda, numero, tendencia } from "../utils/Format.js";
 
 function criarItemEstoque(peca) {
     return criar("li", { class: "flex items-center justify-between text-sm font-bold" },
@@ -13,25 +14,23 @@ function criarItemEstoque(peca) {
 }
 
 async function iniciar() {
-    let resumo;
-
-    try {
-        resumo = await buscarResumo();
-    } catch (erro) {
-        document.querySelector("main").prepend(criar("p", { role: "status", class: "text-sm", texto: erro.message }));
-        return;
-    }
+    const [resumo, pedidos] = await Promise.all([buscarResumo(), listarPedidos()]);
 
     preencher(document, {
-        "orders-total": numero(resumo.pedidosTotal),
-        "done-total": numero(resumo.concluidosTotal),
-        "profit-total": moeda(resumo.lucroTotal),
+        "orders-total": numero(resumo.pedidos.total),
+        "orders-trend": tendencia(resumo.pedidos.variacao),
+        "done-total": numero(resumo.concluidos.total),
+        "done-trend": tendencia(resumo.concluidos.variacao),
+        "profit-total": moeda(resumo.lucro.total),
+        "profit-trend": tendencia(resumo.lucro.variacao),
         "parts-total": numero(resumo.pecasEmEstoque),
         "revenue-total": moeda(resumo.faturamento.total),
+        "revenue-trend": tendencia(resumo.faturamento.variacao),
         "net-total": moeda(resumo.lucroLiquido.total),
+        "net-trend": tendencia(resumo.lucroLiquido.variacao),
     });
 
-    const recentes = [...resumo.pedidos].sort((a, b) => b.id - a.id).slice(0, 7);
+    const recentes = [...pedidos].sort((a, b) => b.id - a.id).slice(0, 7);
     document.querySelector("#recent-orders").replaceChildren(...recentes.map(criarLinhaDashboard));
     document.querySelector("#low-stock").replaceChildren(...resumo.estoqueBaixo.map(criarItemEstoque));
 

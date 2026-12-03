@@ -90,18 +90,6 @@ public class ClientDAO {
         }
     }
 
-    public boolean delete(int idClient) throws SQLException {
-        String sql = "DELETE FROM client WHERE id_client = ?";
-
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-
-            statement.setInt(1, idClient);
-
-            return statement.executeUpdate() > 0;
-        }
-    }
-
     private Client mapResult(ResultSet result) throws SQLException {
         Client client = new Client();
 

@@ -17,7 +17,16 @@ public class AuthService {
             return null;
         }
 
-        if(!BCrypt.checkpw(password, user.getPasswordHash())) {
+        String storedHash = user.getPasswordHash();
+        if (password == null || storedHash == null || storedHash.isBlank()) {
+            return null;
+        }
+
+        try {
+            if (!BCrypt.checkpw(password, storedHash)) {
+                return null;
+            }
+        } catch (IllegalArgumentException invalidHash) {
             return null;
         }
 

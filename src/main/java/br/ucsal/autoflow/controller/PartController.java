@@ -72,14 +72,15 @@ public class PartController extends HttpServlet {
             part.setCostPrice(new BigDecimal(request.getParameter("costPrice")));
             part.setSalePrice(new BigDecimal(request.getParameter("salePrice")));
 
-            if (part.getIdPart() == 0) {
-                partDAO.save(part);
+            int savedId = part.getIdPart();
+            if (savedId == 0) {
+                savedId = partDAO.save(part);
             } else {
                 partDAO.update(part);
             }
 
             response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
+            response.getWriter().write("{\"success\":true,\"idPart\":" + savedId + "}");
 
         } catch (SQLException | IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
@@ -90,33 +91,23 @@ public class PartController extends HttpServlet {
     @Override
     protected void doDelete(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         try {
             int id = Integer.parseInt(request.getParameter("idPart"));
-
-            if (!partDAO.delete(id)) {
-                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                response.getWriter().write("{\"success\":false,\"message\":\"Part not found\"}");
-                return;
+            if (partDAO.delete(id)) {
+                response.getWriter().write("{\"success\":true}");
+            } else {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Part not found");
             }
-
-            response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
-
-        } catch (NumberFormatException e) {
-            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            response.getWriter().write("{\"success\":false,\"message\":\"Invalid part id\"}");
         } catch (SQLException e) {
             if ("23503".equals(e.getSQLState())) {
-                response.setStatus(HttpServletResponse.SC_CONFLICT);
-                response.getWriter().write("{\"success\":false,\"message\":\"Part is in use and cannot be deleted\"}");
-                return;
+                response.sendError(HttpServletResponse.SC_CONFLICT, "Part is linked to a service order");
+            } else {
+                throw new ServletException("Error deleting part", e);
             }
-
-            throw new ServletException("Error deleting part", e);
+        } catch (NumberFormatException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid part id");
         }
     }
 

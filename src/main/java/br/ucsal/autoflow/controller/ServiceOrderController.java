@@ -40,6 +40,11 @@ public class ServiceOrderController extends HttpServlet {
                         .append("\"idVehicle\":").append(order.getVehicle().getIdVehicle()).append(",")
                         .append("\"licensePlate\":\"").append(escape(order.getVehicle().getLicensePlate())).append("\",")
                         .append("\"vehicleModel\":\"").append(escape(order.getVehicle().getModel())).append("\",")
+                        .append("\"vehicleBrand\":\"").append(escape(order.getVehicle().getBrand())).append("\",")
+                        .append("\"vehicleYear\":").append(order.getVehicle().getYear()).append(",")
+                        .append("\"vehicleType\":\"").append(order.getVehicle().getType().name()).append("\",")
+                        .append("\"clientTelephone\":\"").append(escape(order.getVehicle().getClient().getTelephone())).append("\",")
+                        .append("\"clientEmail\":\"").append(escape(order.getVehicle().getClient().getEmail())).append("\",")
                         .append("\"idClient\":").append(order.getVehicle().getClient().getIdClient()).append(",")
                         .append("\"clientName\":\"").append(escape(order.getVehicle().getClient().getName())).append("\",")
                         .append("\"idMechanic\":").append(order.getMechanic().getIdMechanic()).append(",")
@@ -112,14 +117,15 @@ public class ServiceOrderController extends HttpServlet {
                     ServiceOrderStatus.valueOf(request.getParameter("status"))
             );
 
-            if (order.getIdServiceOrder() == 0) {
-                serviceOrderDAO.save(order);
+            int savedId = order.getIdServiceOrder();
+            if (savedId == 0) {
+                savedId = serviceOrderDAO.save(order);
             } else {
                 serviceOrderDAO.update(order);
             }
 
             response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
+            response.getWriter().write("{\"success\":true,\"idServiceOrder\":" + savedId + "}");
 
         } catch (SQLException | IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);

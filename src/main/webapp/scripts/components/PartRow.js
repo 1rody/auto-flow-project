@@ -7,13 +7,13 @@ function situacao(quantidade) {
     return { texto: "Em estoque", classe: "badge-success" };
 }
 
-export function criarLinhaPeca(peca, { aoEditar, aoExcluir }) {
+export function criarLinhaPeca(peca, nomeCategoria, { aoEditar, aoExcluir }) {
     const estado = situacao(peca.quantidade);
 
     return criar("tr", {},
         criar("td", {}, criar("span", { class: "part-image flex items-center justify-center rounded-lg" }, icone("Package"))),
         criar("td", { texto: peca.nome }),
-        criar("td", { texto: peca.descricao }),
+        criar("td", { texto: nomeCategoria }),
         criar("td", { texto: String(peca.quantidade) }),
         criar("td", { texto: moeda(peca.preco) }),
         criar("td", {}, criar("span", { class: `badge ${estado.classe} inline-block rounded-full p-1 px-3`, texto: estado.texto })),

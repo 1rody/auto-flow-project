@@ -51,7 +51,7 @@ public class ServiceOrderDAO {
         String sql = """
                 SELECT so.*,
                        v.license_plate, v.model, v.brand, v.year, v.type,
-                       c.id_client, c.name AS client_name,
+                       c.id_client, c.name AS client_name, c.telephone AS client_telephone, c.email AS client_email,
                        m.name AS mechanic_name, m.telephone, m.speciality
                 FROM service_order so
                 INNER JOIN vehicle v ON so.id_vehicle = v.id_vehicle
@@ -79,7 +79,7 @@ public class ServiceOrderDAO {
         String sql = """
                 SELECT so.*,
                        v.license_plate, v.model, v.brand, v.year, v.type,
-                       c.id_client, c.name AS client_name,
+                       c.id_client, c.name AS client_name, c.telephone AS client_telephone, c.email AS client_email,
                        m.name AS mechanic_name, m.telephone, m.speciality
                 FROM service_order so
                 INNER JOIN vehicle v ON so.id_vehicle = v.id_vehicle
@@ -150,6 +150,8 @@ public class ServiceOrderDAO {
         Client client = new Client();
         client.setIdClient(result.getInt("id_client"));
         client.setName(result.getString("client_name"));
+        client.setTelephone(result.getString("client_telephone"));
+        client.setEmail(result.getString("client_email"));
 
         Vehicle vehicle = new Vehicle();
         vehicle.setIdVehicle(result.getInt("id_vehicle"));

@@ -25,7 +25,7 @@
                     <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
                     <span>PEDIDOS</span>
                 </a>
-                <a href="./clients" class="flex items-center justify-start  gap-2">
+                <a href="./Clients.html" class="flex items-center justify-start  gap-2">
                     <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
                     <span>CLIENTES</span>
                 </a>
@@ -35,7 +35,7 @@
                 </a>
                 <a href="./Workers.html" class="flex items-center  justify-start gap-2">
                     <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
-                    <span>FUNCIONÁRIOS</span>
+                    <span>MECÂNICOS</span>
                 </a>
             </ol>
 
@@ -61,6 +61,7 @@
                 <div class="flex flex-col">
                     <span class="muted">Pedidos Totais</span>
                     <strong class="text-2xl font-bold font-krona-one" data-field="orders-total"></strong>
+                    <span class="trend" data-field="orders-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
@@ -68,6 +69,7 @@
                 <div class="flex flex-col">
                     <span class="muted">Serviços concluídos</span>
                     <strong class="text-2xl font-bold font-krona-one" data-field="done-total"></strong>
+                    <span class="trend" data-field="done-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
@@ -75,6 +77,7 @@
                 <div class="flex flex-col">
                     <span class="muted">Lucro Total</span>
                     <strong class="text-2xl font-bold font-krona-one" data-field="profit-total"></strong>
+                    <span class="trend" data-field="profit-trend"></span>
                 </div>
             </article>
             <article class="card flex items-center gap-4 p-4 rounded-2xl">
@@ -152,11 +155,13 @@
                     <div class="flex flex-col gap-2">
                         <span class="text-sm font-semibold">Faturamento</span>
                         <strong class="text-2xl font-bold font-krona-one" data-field="revenue-total"></strong>
+                        <span class="trend" data-field="revenue-trend"></span>
                         <div id="chart-revenue" class="chart-container"></div>
                     </div>
                     <div class="flex flex-col gap-2">
                         <span class="text-sm font-semibold">Lucro Líquido</span>
                         <strong class="text-2xl font-bold font-krona-one" data-field="net-total"></strong>
+                        <span class="trend" data-field="net-trend"></span>
                         <div id="chart-profit" class="chart-container"></div>
                     </div>
                 </div>

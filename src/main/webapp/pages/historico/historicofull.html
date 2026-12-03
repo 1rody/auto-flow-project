@@ -35,7 +35,7 @@
                 </a>
                 <a href="../Workers.html" class="flex items-center  justify-start gap-2">
                     <img src="../../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
-                    <span>FUNCIONÁRIOS</span>
+                    <span>MECÂNICOS</span>
                 </a>
             </ol>
 
@@ -68,6 +68,9 @@
                 <input type="search" id="history-search" name="history-search" placeholder="Buscar por cliente, placa ou nº do pedido...">
             </div>
             <div class="select card flex items-center rounded-2xl px-4 gap-3">
+                <input type="date" id="history-date" name="history-date" aria-label="Filtrar por data de abertura">
+            </div>
+            <div class="select card flex items-center rounded-2xl px-4 gap-3">
                 <select id="history-status" name="history-status">
                     <option value="">Todos os status</option>
                 </select>
@@ -86,6 +89,7 @@
                             <th>Valor</th>
                             <th>Status</th>
                             <th>Data</th>
+                            <th>Pagamento</th>
                         </tr>
                     </thead>
                     <tbody id="history-list"></tbody>

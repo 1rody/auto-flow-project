@@ -12,8 +12,8 @@ public class AuthServiceTest {
 
         try {
             User user = authService.login(
-                    "admin@autoflow.com",
-                    "1234"
+                    "admin@autoflow.com.br",
+                    "AutoFlow@123"
             );
 
             if (user != null) {

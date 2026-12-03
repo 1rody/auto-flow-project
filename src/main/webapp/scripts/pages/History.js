@@ -9,6 +9,7 @@ const porPagina = 10;
 
 const busca = document.querySelector("#history-search");
 const filtro = document.querySelector("#history-status");
+const filtroData = document.querySelector("#history-date");
 const tabela = document.querySelector("#history-list");
 const resumo = document.querySelector("#history-summary");
 const paginacao = document.querySelector("#history-pagination");
@@ -21,7 +22,8 @@ function desenhar() {
     const filtrados = pedidos
         .filter((pedido) =>
             normalizar(`${pedido.id} ${pedido.cliente} ${pedido.placa ?? ""}`).includes(termo) &&
-            (!filtro.value || pedido.status === filtro.value)
+            (!filtro.value || pedido.status === filtro.value) &&
+            (!filtroData.value || pedido.data === filtroData.value)
         )
         .sort((a, b) => b.id - a.id);
 
@@ -47,6 +49,7 @@ async function iniciar() {
 
     busca.addEventListener("input", () => irParaPagina(1));
     filtro.addEventListener("change", () => irParaPagina(1));
+    filtroData.addEventListener("change", () => irParaPagina(1));
     desenhar();
 }
 

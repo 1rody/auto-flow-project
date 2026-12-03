@@ -17,7 +17,7 @@
     }
 
     .toolbar {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 16rem;
     }
 
     .table-wrapper {

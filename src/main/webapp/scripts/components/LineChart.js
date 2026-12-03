@@ -12,13 +12,17 @@ export function desenharGrafico(area, valores, titulo) {
     });
     const contexto = tela.getContext("2d");
     if (!contexto) return;
+    if (!Array.isArray(valores) || valores.length === 0) {
+        area.replaceChildren(tela);
+        return;
+    }
 
     const base = tela.height - 7;
-    const maior = Math.max(...valores) || 1;
-    const passo = (tela.width - 14) / (valores.length - 1);
+    const maior = Math.max(1, ...valores.map(Number));
+    const passo = valores.length === 1 ? 0 : (tela.width - 14) / (valores.length - 1);
     const pontos = valores.map((valor, indice) => [
         7 + indice * passo,
-        base - (valor / maior) * (base - 12),
+        base - (Number(valor) / maior) * (base - 12),
     ]);
 
     const tinta = getComputedStyle(area).color;

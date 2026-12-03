@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
-    <title>AutoFlow</title>
+    <title>AutoFlow - Mecânicos</title>
 </head>
 <body class="flex">
     <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
@@ -35,7 +35,7 @@
                 </a>
                 <a href="./Workers.html" class="flex items-center selected  justify-start gap-2">
                     <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
-                    <span>FUNCIONÁRIOS</span>
+                    <span>MECÂNICOS</span>
                 </a>
             </ol>
 
@@ -57,7 +57,7 @@
     <main class="workers flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
         <div class="workers-layout grid gap-6 items-start">
             <form class="card flex flex-col gap-4 p-6 rounded-2xl">
-                <h2 class="font-krona-one text-lg">Adicionar Funcionário</h2>
+                <h2 class="font-krona-one text-lg">Adicionar Mecânico</h2>
                 <button type="button" class="photo flex flex-col items-center justify-center gap-2 rounded-full text-sm font-bold">
                     <img src="../assets/icons/camera.svg" alt="" class="invert-dark">Adicionar foto
                 </button>
@@ -66,23 +66,23 @@
                     <label for="worker-name">Nome completo *</label>
                 </fieldset>
                 <fieldset class="field">
-                    <input type="text" id="worker-speciality" name="worker-speciality" placeholder=" " required>
-                    <label for="worker-speciality">Especialidade *</label>
+                    <input type="text" id="worker-role" name="worker-role" placeholder=" " value="Mecânica geral" required>
+                    <label for="worker-role">Especialidade *</label>
                 </fieldset>
                 <fieldset class="field">
                     <input type="tel" id="worker-phone" name="worker-phone" placeholder=" ">
                     <label for="worker-phone">Telefone</label>
                 </fieldset>
                 <button type="submit" class="btn-primary flex items-center justify-center gap-2 font-krona-one text-sm">
-                    <img src="../assets/icons/user-plus.svg" alt="" class="icon-inverse">Cadastrar Funcionário
+                    <img src="../assets/icons/user-plus.svg" alt="" class="icon-inverse">Cadastrar Mecânico
                 </button>
             </form>
 
             <section class="card flex flex-col gap-4 p-6 rounded-2xl">
-                <h2 class="font-krona-one text-lg">Funcionários Cadastrados</h2>
+                <h2 class="font-krona-one text-lg">Mecânicos Cadastrados</h2>
                 <div class="search card flex items-center rounded-2xl px-4 gap-3">
                     <img src="../assets/icons/search.svg" alt="" class="invert-dark">
-                    <input type="search" id="worker-search" name="worker-search" placeholder="Buscar funcionário...">
+                    <input type="search" id="worker-search" name="worker-search" placeholder="Buscar mecânico...">
                 </div>
                 <div id="worker-list" class="worker-list flex flex-col"></div>
                 <div class="table-footer flex items-center justify-between">

@@ -9,7 +9,7 @@ export const moeda = (valor) => formatoMoeda.format(valor);
 export const numero = (valor) => formatoNumero.format(valor);
 
 export const data = (iso) =>
-    new Date(iso.length === 10 ? `${iso}T00:00:00` : iso).toLocaleDateString("pt-BR");
+    new Date(`${iso}T00:00:00`).toLocaleDateString("pt-BR");
 
 export const diaMes = (iso) =>
     new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });

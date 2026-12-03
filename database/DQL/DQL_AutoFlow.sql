@@ -88,6 +88,5 @@ INNER JOIN quote q ON q.id_quote = pay.id_quote
 INNER JOIN service_order so ON so.id_service_order = q.id_service_order
 INNER JOIN vehicle v ON v.id_vehicle = so.id_vehicle
 INNER JOIN client c ON c.id_client = v.id_client
-WHERE EXTRACT(MONTH FROM pay.payment_date) = 11
-  AND EXTRACT(YEAR FROM pay.payment_date) = 2026
+WHERE date_trunc('month', pay.payment_date) = date_trunc('month', CURRENT_DATE)
 ORDER BY pay.payment_date DESC;

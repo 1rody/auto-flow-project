@@ -81,14 +81,15 @@ public class VehicleController extends HttpServlet {
             vehicle.setYear(Integer.parseInt(request.getParameter("year")));
             vehicle.setType(VehicleType.valueOf(request.getParameter("type")));
 
-            if (vehicle.getIdVehicle() == 0) {
-                vehicleDAO.save(vehicle);
+            int savedId = vehicle.getIdVehicle();
+            if (savedId == 0) {
+                savedId = vehicleDAO.save(vehicle);
             } else {
                 vehicleDAO.update(vehicle);
             }
 
             response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().write("{\"success\":true}");
+            response.getWriter().write("{\"success\":true,\"idVehicle\":" + savedId + "}");
 
         } catch (SQLException | IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
