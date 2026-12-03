@@ -1,54 +1,29 @@
+import { requisitar } from "./Api.js";
 
-const API_URL = `${window.location.pathname.substring(0, window.location.pathname.indexOf("/", 1))}/clients`;
-
-export async function listarClientes() {
-    const response = await fetch(API_URL, {
-        credentials: "include"
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to retrieve clients.");
-    }
-
-    const dados = await response.json();
-
-    return dados.map((cliente) => ({
+function paraInterface(cliente) {
+    return {
         id: cliente.idClient,
         nome: cliente.name,
-        cpf: cliente.cpf,
         telefone: cliente.telephone,
-        email: cliente.email
-    }));
+        email: cliente.email,
+        cpf: cliente.cpf,
+    };
+}
+
+export async function listarClientes() {
+    const clientes = await requisitar("clients");
+    return clientes.map(paraInterface);
 }
 
 export async function salvarCliente(cliente) {
-    const dados = new URLSearchParams();
-
-    if (cliente.id) {
-        dados.append("idClient", cliente.id);
-    }
-
-    dados.append("name", cliente.nome ?? "");
-    dados.append("telephone", cliente.telefone ?? "");
-    dados.append("email", cliente.email ?? "");
-    dados.append("cpf", cliente.cpf ?? "");
-
-    const response = await fetch(API_URL, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
+    await requisitar("clients", {
+        metodo: "POST",
+        parametros: {
+            idClient: cliente.id,
+            name: cliente.nome,
+            telephone: cliente.telefone,
+            email: cliente.email,
+            cpf: cliente.cpf,
         },
-        body: dados.toString()
     });
-
-    if (!response.ok) {
-        throw new Error("Failed to save client.");
-    }
-
-    return await response.json();
-}
-
-export async function excluirCliente(id) {
-    throw new Error("Client deletion is not available yet.");
 }

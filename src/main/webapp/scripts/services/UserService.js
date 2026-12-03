@@ -1,7 +1,8 @@
-
 export async function buscarUsuario() {
-    return {
-        nome: "Administrador",
-        ultimoLogin: null,
-    };
+    try {
+        const usuario = JSON.parse(sessionStorage.getItem("autoflow-usuario"));
+        if (usuario?.nome) return usuario;
+    } catch {}
+
+    return null;
 }
