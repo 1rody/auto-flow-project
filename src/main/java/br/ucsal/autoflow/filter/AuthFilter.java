@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 @WebFilter(urlPatterns = {
-        "/pages/*", "/clients", "/vehicles", "/mechanics", "/parts", "/services",
+        "/pages/*", "/me", "/change-password", "/change-email", "/settings", "/clients", "/vehicles", "/mechanics", "/parts", "/services",
         "/service-orders", "/service-order-parts", "/service-order-services", "/quotes", "/payments"
 })
 public class AuthFilter implements Filter {

@@ -79,7 +79,21 @@ public class ClientController extends HttpServlet {
             response.setStatus(HttpServletResponse.SC_OK);
             response.getWriter().write("{\"success\":true,\"idClient\":" + savedId + "}");
 
-        } catch (SQLException | NumberFormatException e) {
+        } catch (SQLException e) {
+            if ("23505".equals(e.getSQLState())) {
+                response.setStatus(HttpServletResponse.SC_CONFLICT);
+                response.getWriter().write("{\"success\":false,\"message\":\"CPF or email already registered\"}");
+                return;
+            }
+
+            if ("22001".equals(e.getSQLState())) {
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                response.getWriter().write("{\"success\":false,\"message\":\"Client data too long\"}");
+                return;
+            }
+
+            throw new ServletException("Error saving client", e);
+        } catch (NumberFormatException e) {
             throw new ServletException("Error saving client", e);
         }
     }

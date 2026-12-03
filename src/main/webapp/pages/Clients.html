@@ -99,21 +99,21 @@
                     <img src="../assets/icons/user-plus.svg" alt="" class="card-title-icon invert-dark">Cadastrar Cliente
                 </h2>
                 <fieldset class="field">
-                    <input type="text" id="client-name" name="client-name" placeholder=" " required>
+                    <input type="text" id="client-name" name="client-name" placeholder=" " maxlength="100" required>
                     <label for="client-name">Nome completo *</label>
                 </fieldset>
                 <div class="grid grid-cols-2 gap-4">
                     <fieldset class="field">
-                        <input type="text" id="client-cpf" name="client-cpf" placeholder=" " required>
+                        <input type="text" id="client-cpf" name="client-cpf" placeholder=" " maxlength="14" required>
                         <label for="client-cpf">CPF *</label>
                     </fieldset>
                     <fieldset class="field">
-                        <input type="tel" id="client-phone" name="client-phone" placeholder=" " required>
+                        <input type="tel" id="client-phone" name="client-phone" placeholder=" " maxlength="20" required>
                         <label for="client-phone">Telefone *</label>
                     </fieldset>
                 </div>
                 <fieldset class="field">
-                    <input type="email" id="client-email" name="client-email" placeholder=" ">
+                    <input type="email" id="client-email" name="client-email" placeholder=" " maxlength="120">
                     <label for="client-email">Email</label>
                 </fieldset>
                 <button type="submit" class="btn-primary flex items-center justify-center gap-2 font-krona-one text-sm">
